@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Smart home control panel</title>
+  <script src="vendor/vue-2.6.14.js"></script>
+  <script src="vendor/vue-i18n-8.26.5.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="app-config.js"></script>
+  <link href="vendor/fontawesome-5.15.4.min.css" rel="stylesheet">
+  
+  <style>
+    .back-button-enhanced {
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      width: 40px; 
+      height: 40px; 
+      background-color: #f5f5f5; 
+      border-radius: 50%; 
+      border: none; 
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    
+    .back-button-enhanced i {
+      font-size: 16px; 
+      color: #333;
+    }
+    
+    .back-arrow-text {
+      display: none;
+    }
+    
+    .back-button-enhanced .fas.fa-chevron-left:empty + .back-arrow-text {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app" class="container">
+    <div class="app-container">
+      <div class="status-bar">
+        <div class="time">9:41</div>
+        <div class="status-icons">
+          <i class="fas fa-signal"></i>
+          <i class="fas fa-wifi"></i>
+          <i class="fas fa-battery-full"></i>
+        </div>
+      </div>
+
+      <div class="welcome-section">
+        <div class="welcome-text">
+          <h1>{{ $t('hi') }} {{ $t('user') }}</h1>
+          <p>{{ $t('welcomeBack') }}</p>
+        </div>
+        
+        <div class="welcome-controls">
+          <div class="language-toggle-container">
+            <span class="language-label">EN</span>
+            <label class="language-switch">
+              <input type="checkbox" :checked="$i18n.locale === 'zh'" @change="toggleLanguage">
+              <span class="language-slider"></span>
+            </label>
+            <span class="language-label">中</span>
+          </div>
+
+          <div class="quick-actions">
+            <button class="app-action-button" type="button" @click="openBackendSettings">
+              <i class="fas fa-server"></i>
+              <span>后端</span>
+            </button>
+            <button class="app-action-button" type="button" @click="reloadAppPage">
+              <i class="fas fa-sync-alt"></i>
+              <span>刷新</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div v-if="loading" class="loader">
+        <p>{{ $t('loading') }}</p>
+      </div>
+      
+      <template v-if="!loading">
+        <div v-if="error" class="error-message">
+          <p>{{ error }}</p>
+        </div>
+        
+        <div class="info-cards">
+          <div class="location-card">
+            <h3>{{ $t('myLocation') }}</h3>
+            <div class="location-name">{{ $t('defaultCity') }}</div>
+            <div class="temperature">{{ statusData.temperatureSensor.currentTemperature }}°C</div>
+            <div class="weather-condition">
+              <i class="fas fa-cloud-sun"></i>
+              {{ $t('partlyCloudy') }}
+            </div>
+          </div>
+
+          <div class="energy-card">
+            <h3>{{ $t('sensorStatus') }}</h3>
+
+            <div class="sensors-container">
+              <div class="sensor-item">
+                <i class="fas fa-thermometer-half"></i>
+                <span>{{ statusData.temperatureSensor.currentTemperature }}°C</span>
+              </div>
+
+              <div class="sensor-item">
+                <i class="fas fa-tint"></i>
+                <span>{{ statusData.humiditySensor.currentHumidity }}%</span>
+              </div>
+
+              <div class="sensor-item">
+                <i class="fas fa-smog"></i>
+                <span>{{ statusData.pollutionSensor.currentPollution }}/500</span>
+              </div>
+
+              <div class="sensor-item">
+                <i class="fas fa-volume-up"></i>
+                <span>{{ statusData.noiseSensor.currentNoise }} dB</span>
+              </div>
+
+              <div class="sensor-item">
+                <i class="fas fa-home"></i>
+                <span>In {{ statusData.indoorPollutionSensor.currentPollution }} AQI</span>
+              </div>
+
+              <div class="sensor-item">
+                <i class="fas fa-tree"></i>
+                <span>Out {{ statusData.outdoorPollutionSensor.currentPollution }} AQI</span>
+              </div>
+
+              <div class="sensor-item">
+                <i class="fas fa-wind"></i>
+                <span>CO₂ {{ statusData.co2Sensor.currentCO2 }} ppm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+        
+        <div class="devices-scroll-container">
+          <h3 class="section-title">{{ $t('homeApplianceStatus') }}</h3>
+          
+          <div class="devices-grid">
+            <div class="device-card light" @click="showDeviceDetail('light')">
+              <div class="device-card-header">
+                <i class="fas fa-lightbulb device-icon"></i>
+              </div>
+              <div class="device-name">{{ $t('light') }}</div>
+              <div class="device-detail">{{ $t('brightness') }}: {{ statusData.light.brightness }}/5</div>
+              <label class="switch">
+                <input type="checkbox" :checked="statusData.light.status === 'on'" @change="controlDevice('light', 'status', $event.target.checked ? 'on' : 'off')">
+                <span class="slider round"></span>
+              </label>
+              <div class="device-status">{{ statusData.light.status === 'on' ? $t('on') : $t('off') }}</div>
+            </div>
+            
+            <div class="device-card tv" @click="showDeviceDetail('tv')">
+              <div class="device-card-header">
+                <i class="fas fa-tv device-icon"></i>
+              </div>
+              <div class="device-name">{{ $t('tv') }}</div>
+              <div class="device-detail">{{ $t('channel') }}: {{ statusData.tv.channel }}</div>
+              <label class="switch">
+                <input type="checkbox" :checked="statusData.tv.status === 'on'" @change="controlDevice('tv', 'status', $event.target.checked ? 'on' : 'off')">
+                <span class="slider round"></span>
+              </label>
+              <div class="device-status">{{ statusData.tv.status === 'on' ? $t('on') : $t('off') }}</div>
+            </div>
+            
+            <div class="device-card ac" @click="showDeviceDetail('ac')">
+              <div class="device-card-header">
+                <i class="fas fa-snowflake device-icon"></i>
+              </div>
+              <div class="device-name">{{ $t('airConditioner') }}</div>
+              <div class="device-detail">{{ statusData.airConditioner.temperature }}°C</div>
+              <label class="switch">
+                <input type="checkbox" :checked="statusData.airConditioner.status === 'on'" @change="controlDevice('ac', 'status', $event.target.checked ? 'on' : 'off')">
+                <span class="slider round"></span>
+              </label>
+              <div class="device-status">{{ statusData.airConditioner.status === 'on' ? $t('on') : $t('off') }}</div>
+            </div>
+            
+            <div class="device-card humidifier" @click="showDeviceDetail('humidifier')">
+              <div class="device-card-header">
+                <i class="fas fa-tint device-icon"></i>
+              </div>
+              <div class="device-name">{{ $t('humidifier') }}</div>
+              <div class="device-detail">{{ $t('level') }}: {{ statusData.humidifier.level }}/5</div>
+              <label class="switch">
+                <input type="checkbox" :checked="statusData.humidifier.status === 'on'" @change="controlDevice('humidifier', 'status', $event.target.checked ? 'on' : 'off')">
+                <span class="slider round"></span>
+              </label>
+              <div class="device-status">{{ statusData.humidifier.status === 'on' ? $t('on') : $t('off') }}</div>
+            </div>
+
+            <div class="device-card curtains" @click="showDeviceDetail('smartCurtains')">
+              <div class="device-card-header">
+                <i class="fas fa-sliders-h device-icon"></i>
+              </div>
+              <div class="device-name">{{ $t('smartCurtains') }}</div>
+              <div class="device-detail">{{ statusData.smartCurtains.openPercentage }}%</div>
+              <label class="switch">
+                <input type="checkbox" :checked="statusData.smartCurtains.status === 'on'" @change="controlDevice('smartCurtains', 'status', $event.target.checked ? 'on' : 'off')">
+                <span class="slider round"></span>
+              </label>
+              <div class="device-status">{{ statusData.smartCurtains.status === 'on' ? $t('on') : $t('off') }}</div>
+            </div>
+
+            <div class="device-card air-purifier" @click="showDeviceDetail('airPurifier')">
+              <div class="device-card-header">
+                <i class="fas fa-wind device-icon"></i>
+              </div>
+              <div class="device-name">{{ $t('airPurifier') }}</div>
+              <div class="device-detail">{{ $t(statusData.airPurifier.mode) }}</div>
+              <label class="switch">
+                <input type="checkbox" :checked="statusData.airPurifier.status === 'on'" @change="controlDevice('airPurifier', 'status', $event.target.checked ? 'on' : 'off')">
+                <span class="slider round"></span>
+              </label>
+              <div class="device-status">{{ statusData.airPurifier.status === 'on' ? $t('on') : $t('off') }}</div>
+            </div>
+
+            <div class="device-card robot-vacuum" @click="showDeviceDetail('robotVacuum')">
+              <div class="device-card-header">
+                <i class="fas fa-robot device-icon"></i>
+              </div>
+              <div class="device-name">{{ $t('robotVacuum') }}</div>
+              <div class="device-detail">{{ $t(statusData.robotVacuum.cleaningMode) }}</div>
+              <label class="switch">
+                <input type="checkbox" :checked="statusData.robotVacuum.status === 'on'" @change="controlDevice('robotVacuum', 'status', $event.target.checked ? 'on' : 'off')">
+                <span class="slider round"></span>
+              </label>
+              <div class="device-status">{{ statusData.robotVacuum.status === 'on' ? $t('on') : $t('off') }}</div>
+            </div>
+
+            <div class="device-card coffee-machine" @click="showDeviceDetail('coffeeMachine')">
+              <div class="device-card-header">
+                <i class="fas fa-coffee device-icon"></i>
+              </div>
+              <div class="device-name">{{ $t('coffeeMachine') }}</div>
+              <div class="device-detail">{{ $t(statusData.coffeeMachine.brewMode.toLowerCase()) }}</div>
+              <label class="switch">
+                <input type="checkbox" :checked="statusData.coffeeMachine.status === 'on'" @change="controlDevice('coffeeMachine', 'status', $event.target.checked ? 'on' : 'off')">
+                <span class="slider round"></span>
+              </label>
+              <div class="device-status">{{ statusData.coffeeMachine.status === 'on' ? $t('on') : $t('off') }}</div>
+            </div>
+
+            <div class="device-card window" @click="showDeviceDetail('smartWindow')">
+              <div class="device-icon-container">
+                <i class="fas fa-window-maximize device-icon"></i>
+              </div>
+              <div class="device-name">Smart Window</div>
+              <div class="device-detail">Open: {{ statusData.smartWindow.openPercentage }}%</div>
+              <div class="device-control">
+                <label class="switch">
+                  <input type="checkbox" :checked="statusData.smartWindow.status === 'on'" @change="controlDevice('smartWindow', 'status', $event.target.checked ? 'on' : 'off')">
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              <div class="device-status">{{ statusData.smartWindow.status === 'on' ? 'On' : 'Off' }}</div>
+            </div>
+
+
+            <div class="device-card water-heater" @click="showDeviceDetail('waterHeater')">
+              <div class="device-icon-container">
+                <i class="fas fa-fire device-icon"></i>
+              </div>
+              <div class="device-name">Water Heater</div>
+              <div class="device-detail">{{ statusData.waterHeater.temperature }}°C · {{ statusData.waterHeater.mode }}</div>
+              <div class="device-control">
+                <label class="switch">
+                  <input type="checkbox" :checked="statusData.waterHeater.status === 'on'" @change="controlDevice('waterHeater', 'status', $event.target.checked ? 'on' : 'off')">
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              <div class="device-status">{{ statusData.waterHeater.status === 'on' ? 'On' : 'Off' }}</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="device-detail-panel" v-if="currentDevice === 'light'">
+          <div class="panel-header">
+            <button class="back-button back-button-enhanced" @click="closeDeviceDetail">
+              <i class="fas fa-chevron-left"></i>
+              <span class="back-arrow-text">&lt;</span>
+            </button>
+            <h2>{{ $t('light') }}</h2>
+            <div class="status-badge" :class="statusData.light.status === 'on' ? 'status-on' : 'status-off'">
+              {{ statusData.light.status === 'on' ? $t('on') : $t('off') }}
+            </div>
+          </div>
+          
+          <div class="panel-content">
+            <div class="control-section">
+              <h3>{{ $t('power') }}</h3>
+              <div class="control-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.light.status === 'on'}" 
+                       @click="controlDevice('light', 'status', 'on')" 
+                       :disabled="deviceControlDisabled.light">{{ $t('on') }}</button>
+                <button class="toggle-btn" :class="{'active': statusData.light.status === 'off'}" 
+                       @click="controlDevice('light', 'status', 'off')" 
+                       :disabled="deviceControlDisabled.light">{{ $t('off') }}</button>
+              </div>
+            </div>
+            
+            <div class="control-section">
+              <h3>{{ $t('brightness') }}</h3>
+              <div class="control-slider">
+                <div class="slider-value">{{ statusData.light.brightness }}/5</div>
+                <div class="slider-control">
+                  <button class="slider-btn" 
+                         @click="controlDevice('light', 'brightness', statusData.light.brightness - 1)"
+                         :disabled="statusData.light.status === 'off' || statusData.light.brightness <= 1 || deviceControlDisabled.light">-</button>
+                  <div class="slider-bar">
+                    <div class="slider-fill" :style="{width: (statusData.light.brightness / 5 * 100) + '%'}"></div>
+                  </div>
+                  <button class="slider-btn" 
+                         @click="controlDevice('light', 'brightness', statusData.light.brightness + 1)"
+                         :disabled="statusData.light.status === 'off' || statusData.light.brightness >= 5 || deviceControlDisabled.light">+</button>
+                </div>
+              </div>
+            </div>
+            
+            <div v-if="controlFeedback.light" class="control-feedback" 
+                :class="{'feedback-success': controlFeedback.light.includes($t('success'))}">
+              {{ controlFeedback.light }}
+            </div>
+          </div>
+        </div>
+        
+        <div class="device-detail-panel" v-if="currentDevice === 'tv'">
+          <div class="panel-header">
+            <button class="back-button back-button-enhanced" @click="closeDeviceDetail">
+              <i class="fas fa-chevron-left"></i>
+              <span class="back-arrow-text">&lt;</span>
+            </button>
+            <h2>{{ $t('tv') }}</h2>
+            <div class="status-badge" :class="statusData.tv.status === 'on' ? 'status-on' : 'status-off'">
+              {{ statusData.tv.status === 'on' ? $t('on') : $t('off') }}
+            </div>
+          </div>
+          
+          <div class="panel-content">
+            <div class="control-section">
+              <h3>{{ $t('power') }}</h3>
+              <div class="control-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.tv.status === 'on'}" 
+                       @click="controlDevice('tv', 'status', 'on')" 
+                       :disabled="deviceControlDisabled.tv">{{ $t('on') }}</button>
+                <button class="toggle-btn" :class="{'active': statusData.tv.status === 'off'}" 
+                       @click="controlDevice('tv', 'status', 'off')" 
+                       :disabled="deviceControlDisabled.tv">{{ $t('off') }}</button>
+              </div>
+            </div>
+            
+            <div class="control-section">
+              <h3>{{ $t('channel') }}</h3>
+              <div class="control-slider">
+                <div class="slider-value">{{ statusData.tv.channel }}</div>
+                <div class="slider-control">
+                  <button class="slider-btn" 
+                         @click="controlDevice('tv', 'channel', statusData.tv.channel - 1)"
+                         :disabled="statusData.tv.status === 'off' || statusData.tv.channel <= 1 || deviceControlDisabled.tv">-</button>
+                  <div class="slider-bar">
+                    <div class="slider-fill" :style="{width: (statusData.tv.channel / 20 * 100) + '%'}"></div>
+                  </div>
+                  <button class="slider-btn" 
+                         @click="controlDevice('tv', 'channel', statusData.tv.channel + 1)"
+                         :disabled="statusData.tv.status === 'off' || statusData.tv.channel >= 20 || deviceControlDisabled.tv">+</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="control-section">
+              <h3>{{ $t('volume') }}</h3>
+              <div class="control-slider">
+                <div class="slider-value">{{ statusData.tv.volume }}</div>
+                <div class="slider-control">
+                  <button class="slider-btn" 
+                         @click="controlDevice('tv', 'volume', statusData.tv.volume - 5)"
+                         :disabled="statusData.tv.status === 'off' || statusData.tv.volume <= 0 || deviceControlDisabled.tv">-</button>
+                  <div class="slider-bar">
+                    <div class="slider-fill" :style="{width: (statusData.tv.volume / 100 * 100) + '%'}"></div>
+                  </div>
+                  <button class="slider-btn" 
+                         @click="controlDevice('tv', 'volume', statusData.tv.volume + 5)"
+                         :disabled="statusData.tv.status === 'off' || statusData.tv.volume >= 100 || deviceControlDisabled.tv">+</button>
+                </div>
+              </div>
+            </div>
+            
+            <div v-if="controlFeedback.tv" class="control-feedback" 
+                :class="{'feedback-success': controlFeedback.tv.includes($t('success'))}">
+              {{ controlFeedback.tv }}
+            </div>
+          </div>
+        </div>
+        
+        <div class="device-detail-panel" v-if="currentDevice === 'ac'">
+          <div class="panel-header">
+            <button class="back-button back-button-enhanced" @click="closeDeviceDetail">
+              <i class="fas fa-chevron-left"></i>
+              <span class="back-arrow-text">&lt;</span>
+            </button>
+            <h2>{{ $t('airConditioner') }}</h2>
+            <div class="status-badge" :class="statusData.airConditioner.status === 'on' ? 'status-on' : 'status-off'">
+              {{ statusData.airConditioner.status === 'on' ? $t('on') : $t('off') }}
+            </div>
+          </div>
+          
+          <div class="panel-content">
+            <div class="temperature-control">
+              <div class="temp-circle">
+                <div class="temp-label">{{ $t(statusData.airConditioner.mode) }}</div>
+                <div class="current-temp">{{ statusData.airConditioner.temperature }}<span>°C</span></div>
+              </div>
+              
+              <div class="temp-wheel">
+                <div class="wheel-controls">
+                  <button class="temp-button" @click="controlDevice('ac', 'temperature', statusData.airConditioner.temperature - 1)" 
+                         :disabled="statusData.airConditioner.status === 'off' || statusData.airConditioner.temperature <= 16 || deviceControlDisabled.ac">-</button>
+                  <button class="temp-button" @click="controlDevice('ac', 'temperature', statusData.airConditioner.temperature + 1)"
+                         :disabled="statusData.airConditioner.status === 'off' || statusData.airConditioner.temperature >= 30 || deviceControlDisabled.ac">+</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="control-section">
+              <h3>{{ $t('power') }}</h3>
+              <div class="control-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.airConditioner.status === 'on'}" 
+                       @click="controlDevice('ac', 'status', 'on')" 
+                       :disabled="deviceControlDisabled.ac">{{ $t('on') }}</button>
+                <button class="toggle-btn" :class="{'active': statusData.airConditioner.status === 'off'}" 
+                       @click="controlDevice('ac', 'status', 'off')" 
+                       :disabled="deviceControlDisabled.ac">{{ $t('off') }}</button>
+              </div>
+            </div>
+            
+            <div class="control-section">
+              <h3>{{ $t('mode') }}</h3>
+              <div class="control-toggle mode-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.airConditioner.mode === 'cool'}" 
+                       @click="controlDevice('ac', 'mode', 'cool')"
+                       :disabled="statusData.airConditioner.status === 'off' || deviceControlDisabled.ac">
+                  <i class="fas fa-snowflake"></i> {{ $t('cool') }}
+                </button>
+                <button class="toggle-btn" :class="{'active': statusData.airConditioner.mode === 'heat'}" 
+                       @click="controlDevice('ac', 'mode', 'heat')"
+                       :disabled="statusData.airConditioner.status === 'off' || deviceControlDisabled.ac">
+                  <i class="fas fa-fire"></i> {{ $t('heat') }}
+                </button>
+              </div>
+            </div>
+            
+            <div class="control-section">
+              <h3>{{ $t('fanSpeed') }}</h3>
+              <div class="control-toggle fan-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.airConditioner.fanSpeed === 'low'}" 
+                       @click="controlDevice('ac', 'fanSpeed', 'low')"
+                       :disabled="statusData.airConditioner.status === 'off' || deviceControlDisabled.ac">
+                  {{ $t('low') }}
+                </button>
+                <button class="toggle-btn" :class="{'active': statusData.airConditioner.fanSpeed === 'medium'}" 
+                       @click="controlDevice('ac', 'fanSpeed', 'medium')"
+                       :disabled="statusData.airConditioner.status === 'off' || deviceControlDisabled.ac">
+                  {{ $t('medium') }}
+                </button>
+                <button class="toggle-btn" :class="{'active': statusData.airConditioner.fanSpeed === 'high'}" 
+                       @click="controlDevice('ac', 'fanSpeed', 'high')"
+                       :disabled="statusData.airConditioner.status === 'off' || deviceControlDisabled.ac">
+                  {{ $t('high') }}
+                </button>
+              </div>
+            </div>
+            
+            <div v-if="controlFeedback.ac" class="control-feedback" 
+                :class="{'feedback-success': controlFeedback.ac.includes($t('success'))}">
+              {{ controlFeedback.ac }}
+            </div>
+          </div>
+        </div>
+        
+        <div class="device-detail-panel" v-if="currentDevice === 'humidifier'">
+          <div class="panel-header">
+            <button class="back-button back-button-enhanced" @click="closeDeviceDetail">
+              <i class="fas fa-chevron-left"></i>
+              <span class="back-arrow-text">&lt;</span>
+            </button>
+            <h2>{{ $t('humidifier') }}</h2>
+            <div class="status-badge" :class="statusData.humidifier.status === 'on' ? 'status-on' : 'status-off'">
+              {{ statusData.humidifier.status === 'on' ? $t('on') : $t('off') }}
+            </div>
+          </div>
+          
+          <div class="panel-content">
+            <div class="control-section">
+              <h3>{{ $t('power') }}</h3>
+              <div class="control-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.humidifier.status === 'on'}" 
+                       @click="controlDevice('humidifier', 'status', 'on')" 
+                       :disabled="deviceControlDisabled.humidifier">{{ $t('on') }}</button>
+                <button class="toggle-btn" :class="{'active': statusData.humidifier.status === 'off'}" 
+                       @click="controlDevice('humidifier', 'status', 'off')" 
+                       :disabled="deviceControlDisabled.humidifier">{{ $t('off') }}</button>
+              </div>
+            </div>
+            
+            <div class="control-section">
+              <h3>{{ $t('humidityLevel') }}</h3>
+              <div class="control-slider">
+                <div class="slider-value">{{ statusData.humidifier.level }}/5</div>
+                <div class="slider-control">
+                  <button class="slider-btn" 
+                         @click="controlDevice('humidifier', 'level', statusData.humidifier.level - 1)"
+                         :disabled="statusData.humidifier.status === 'off' || statusData.humidifier.level <= 1 || deviceControlDisabled.humidifier">-</button>
+                  <div class="slider-bar">
+                    <div class="slider-fill" :style="{width: (statusData.humidifier.level / 5 * 100) + '%'}"></div>
+                  </div>
+                  <button class="slider-btn" 
+                         @click="controlDevice('humidifier', 'level', statusData.humidifier.level + 1)"
+                         :disabled="statusData.humidifier.status === 'off' || statusData.humidifier.level >= 5 || deviceControlDisabled.humidifier">+</button>
+                </div>
+              </div>
+            </div>
+            
+            <div v-if="controlFeedback.humidifier" class="control-feedback" 
+                :class="{'feedback-success': controlFeedback.humidifier.includes($t('success'))}">
+              {{ controlFeedback.humidifier }}
+            </div>
+          </div>
+        </div>
+        
+        <div class="device-detail-panel" v-if="currentDevice === 'smartCurtains'">
+          <div class="panel-header">
+            <button class="back-button back-button-enhanced" @click="closeDeviceDetail">
+              <i class="fas fa-chevron-left"></i>
+              <span class="back-arrow-text">&lt;</span>
+            </button>
+            <h2>{{ $t('smartCurtains') }}</h2>
+            <div class="status-badge" :class="statusData.smartCurtains.status === 'on' ? 'status-on' : 'status-off'">
+              {{ statusData.smartCurtains.status === 'on' ? $t('on') : $t('off') }}
+            </div>
+          </div>
+          
+          <div class="panel-content">
+            <div class="control-section">
+              <h3>{{ $t('power') }}</h3>
+              <div class="control-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.smartCurtains.status === 'on'}" 
+                       @click="controlDevice('smartCurtains', 'status', 'on')" 
+                       :disabled="deviceControlDisabled.smartCurtains">{{ $t('on') }}</button>
+                <button class="toggle-btn" :class="{'active': statusData.smartCurtains.status === 'off'}" 
+                       @click="controlDevice('smartCurtains', 'status', 'off')" 
+                       :disabled="deviceControlDisabled.smartCurtains">{{ $t('off') }}</button>
+              </div>
+            </div>
+            
+            <div class="control-section">
+              <h3>{{ $t('openPercentage') }}</h3>
+              <div class="control-slider">
+                <div class="slider-value">{{ statusData.smartCurtains.openPercentage }}%</div>
+                <div class="slider-control">
+                  <button class="slider-btn" 
+                         @click="controlDevice('smartCurtains', 'openPercentage', statusData.smartCurtains.openPercentage - 10)"
+                         :disabled="statusData.smartCurtains.status === 'off' || statusData.smartCurtains.openPercentage <= 0 || deviceControlDisabled.smartCurtains">-</button>
+                  <div class="slider-bar">
+                    <div class="slider-fill" :style="{width: statusData.smartCurtains.openPercentage + '%'}"></div>
+                  </div>
+                  <button class="slider-btn" 
+                         @click="controlDevice('smartCurtains', 'openPercentage', statusData.smartCurtains.openPercentage + 10)"
+                         :disabled="statusData.smartCurtains.status === 'off' || statusData.smartCurtains.openPercentage >= 100 || deviceControlDisabled.smartCurtains">+</button>
+                </div>
+              </div>
+            </div>
+            
+            <div v-if="controlFeedback.smartCurtains" class="control-feedback" 
+                :class="{'feedback-success': controlFeedback.smartCurtains.includes($t('success'))}">
+              {{ controlFeedback.smartCurtains }}
+            </div>
+          </div>
+        </div>
+        
+        <div class="device-detail-panel" v-if="currentDevice === 'airPurifier'">
+          <div class="panel-header">
+            <button class="back-button back-button-enhanced" @click="closeDeviceDetail">
+              <i class="fas fa-chevron-left"></i>
+              <span class="back-arrow-text">&lt;</span>
+            </button>
+            <h2>{{ $t('airPurifier') }}</h2>
+            <div class="status-badge" :class="statusData.airPurifier.status === 'on' ? 'status-on' : 'status-off'">
+              {{ statusData.airPurifier.status === 'on' ? $t('on') : $t('off') }}
+            </div>
+          </div>
+          
+          <div class="panel-content">
+            <div class="control-section">
+              <h3>{{ $t('power') }}</h3>
+              <div class="control-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.airPurifier.status === 'on'}" 
+                       @click="controlDevice('airPurifier', 'status', 'on')" 
+                       :disabled="deviceControlDisabled.airPurifier">{{ $t('on') }}</button>
+                <button class="toggle-btn" :class="{'active': statusData.airPurifier.status === 'off'}" 
+                       @click="controlDevice('airPurifier', 'status', 'off')" 
+                       :disabled="deviceControlDisabled.airPurifier">{{ $t('off') }}</button>
+              </div>
+            </div>
+            
+            <div class="control-section">
+              <h3>{{ $t('mode') }}</h3>
+              <div class="control-toggle mode-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.airPurifier.mode === 'auto'}" 
+                       @click="controlDevice('airPurifier', 'mode', 'auto')"
+                       :disabled="statusData.airPurifier.status === 'off' || deviceControlDisabled.airPurifier">
+                  {{ $t('auto') }}
+                </button>
+                <button class="toggle-btn" :class="{'active': statusData.airPurifier.mode === 'manual'}" 
+                       @click="controlDevice('airPurifier', 'mode', 'manual')"
+                       :disabled="statusData.airPurifier.status === 'off' || deviceControlDisabled.airPurifier">
+                  {{ $t('manual') }}
+                </button>
+              </div>
+            </div>
+            
+            <div class="control-section">
+              <h3>{{ $t('fanSpeed') }}</h3>
+              <div class="control-toggle fan-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.airPurifier.fanSpeed === 'low'}" 
+                       @click="controlDevice('airPurifier', 'fanSpeed', 'low')"
+                       :disabled="statusData.airPurifier.status === 'off' || deviceControlDisabled.airPurifier">
+                  {{ $t('low') }}
+                </button>
+                <button class="toggle-btn" :class="{'active': statusData.airPurifier.fanSpeed === 'medium'}" 
+                       @click="controlDevice('airPurifier', 'fanSpeed', 'medium')"
+                       :disabled="statusData.airPurifier.status === 'off' || deviceControlDisabled.airPurifier">
+                  {{ $t('medium') }}
+                </button>
+                <button class="toggle-btn" :class="{'active': statusData.airPurifier.fanSpeed === 'high'}" 
+                       @click="controlDevice('airPurifier', 'fanSpeed', 'high')"
+                       :disabled="statusData.airPurifier.status === 'off' || deviceControlDisabled.airPurifier">
+                  {{ $t('high') }}
+                </button>
+              </div>
+            </div>
+            
+            <div v-if="controlFeedback.airPurifier" class="control-feedback" 
+                :class="{'feedback-success': controlFeedback.airPurifier.includes($t('success'))}">
+              {{ controlFeedback.airPurifier }}
+            </div>
+          </div>
+        </div>
+        
+        <div class="device-detail-panel" v-if="currentDevice === 'robotVacuum'">
+          <div class="panel-header">
+            <button class="back-button back-button-enhanced" @click="closeDeviceDetail">
+              <i class="fas fa-chevron-left"></i>
+              <span class="back-arrow-text">&lt;</span>
+            </button>
+            <h2>{{ $t('robotVacuum') }}</h2>
+            <div class="status-badge" :class="statusData.robotVacuum.status === 'on' ? 'status-on' : 'status-off'">
+              {{ statusData.robotVacuum.status === 'on' ? $t('on') : $t('off') }}
+            </div>
+          </div>
+          
+          <div class="panel-content">
+            <div class="control-section">
+              <h3>{{ $t('power') }}</h3>
+              <div class="control-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.robotVacuum.status === 'on'}" 
+                       @click="controlDevice('robotVacuum', 'status', 'on')" 
+                       :disabled="deviceControlDisabled.robotVacuum">{{ $t('on') }}</button>
+                <button class="toggle-btn" :class="{'active': statusData.robotVacuum.status === 'off'}" 
+                       @click="controlDevice('robotVacuum', 'status', 'off')" 
+                       :disabled="deviceControlDisabled.robotVacuum">{{ $t('off') }}</button>
+              </div>
+            </div>
+            
+            <div class="control-section">
+              <h3>{{ $t('cleaningMode') }}</h3>
+              <div class="control-toggle mode-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.robotVacuum.cleaningMode === 'standard'}" 
+                       @click="controlDevice('robotVacuum', 'cleaningMode', 'standard')"
+                       :disabled="statusData.robotVacuum.status === 'off' || deviceControlDisabled.robotVacuum">
+                  {{ $t('standard') }}
+                </button>
+                <button class="toggle-btn" :class="{'active': statusData.robotVacuum.cleaningMode === 'quiet'}" 
+                       @click="controlDevice('robotVacuum', 'cleaningMode', 'quiet')"
+                       :disabled="statusData.robotVacuum.status === 'off' || deviceControlDisabled.robotVacuum">
+                  {{ $t('quiet') }}
+                </button>
+                <button class="toggle-btn" :class="{'active': statusData.robotVacuum.cleaningMode === 'turbo'}" 
+                       @click="controlDevice('robotVacuum', 'cleaningMode', 'turbo')"
+                       :disabled="statusData.robotVacuum.status === 'off' || deviceControlDisabled.robotVacuum">
+                  {{ $t('turbo') }}
+                </button>
+              </div>
+            </div>
+            
+            <div class="device-info">
+              <div class="info-item">
+                <i class="fas fa-battery-three-quarters"></i>
+                <span>{{ $t('batteryLevel') }}: {{ statusData.robotVacuum.batteryLevel }}%</span>
+              </div>
+            </div>
+            
+            <div v-if="controlFeedback.robotVacuum" class="control-feedback" 
+                :class="{'feedback-success': controlFeedback.robotVacuum.includes($t('success'))}">
+              {{ controlFeedback.robotVacuum }}
+            </div>
+          </div>
+        </div>
+        
+        <div class="device-detail-panel" v-if="currentDevice === 'coffeeMachine'">
+          <div class="panel-header">
+            <button class="back-button back-button-enhanced" @click="closeDeviceDetail">
+              <i class="fas fa-chevron-left"></i>
+              <span class="back-arrow-text">&lt;</span>
+            </button>
+            <h2>{{ $t('coffeeMachine') }}</h2>
+            <div class="status-badge" :class="statusData.coffeeMachine.status === 'on' ? 'status-on' : 'status-off'">
+              {{ statusData.coffeeMachine.status === 'on' ? $t('on') : $t('off') }}
+            </div>
+          </div>
+          
+          <div class="panel-content">
+            <div class="control-section">
+              <h3>{{ $t('power') }}</h3>
+              <div class="control-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.coffeeMachine.status === 'on'}" 
+                       @click="controlDevice('coffeeMachine', 'status', 'on')" 
+                       :disabled="deviceControlDisabled.coffeeMachine">{{ $t('on') }}</button>
+                <button class="toggle-btn" :class="{'active': statusData.coffeeMachine.status === 'off'}" 
+                       @click="controlDevice('coffeeMachine', 'status', 'off')" 
+                       :disabled="deviceControlDisabled.coffeeMachine">{{ $t('off') }}</button>
+              </div>
+            </div>
+            
+            <div class="control-section">
+              <h3>{{ $t('brewMode') }}</h3>
+              <div class="control-toggle mode-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.coffeeMachine.brewMode === 'Espresso'}" 
+                       @click="controlDevice('coffeeMachine', 'brewMode', 'Espresso')"
+                       :disabled="statusData.coffeeMachine.status === 'off' || deviceControlDisabled.coffeeMachine">
+                  {{ $t('espresso') }}
+                </button>
+                <button class="toggle-btn" :class="{'active': statusData.coffeeMachine.brewMode === 'Latte'}" 
+                       @click="controlDevice('coffeeMachine', 'brewMode', 'Latte')"
+                       :disabled="statusData.coffeeMachine.status === 'off' || deviceControlDisabled.coffeeMachine">
+                  {{ $t('latte') }}
+                </button>
+                <button class="toggle-btn" :class="{'active': statusData.coffeeMachine.brewMode === 'Americano'}" 
+                       @click="controlDevice('coffeeMachine', 'brewMode', 'Americano')"
+                       :disabled="statusData.coffeeMachine.status === 'off' || deviceControlDisabled.coffeeMachine">
+                  {{ $t('americano') }}
+                </button>
+              </div>
+            </div>
+            
+            <div v-if="statusData.coffeeMachine.status === 'on'" class="action-button-container">
+              <button class="action-button" @click="startBrewing" :disabled="deviceControlDisabled.coffeeMachine">
+                {{ $t('startBrewing') }}
+              </button>
+            </div>
+            
+            <div v-if="controlFeedback.coffeeMachine" class="control-feedback" 
+                :class="{'feedback-success': controlFeedback.coffeeMachine.includes($t('success'))}">
+              {{ controlFeedback.coffeeMachine }}
+            </div>
+          </div>
+        </div>
+        
+        <div class="device-detail-panel" v-if="currentDevice === 'smartWindow'">
+          <div class="panel-header">
+            <button class="back-button back-button-enhanced" @click="closeDeviceDetail">
+              <i class="fas fa-chevron-left"></i>
+              <span class="back-arrow-text">&lt;</span>
+            </button>
+            <h2>Smart Window</h2>
+            <div class="status-badge" :class="statusData.smartWindow.status === 'on' ? 'status-on' : 'status-off'">
+              {{ statusData.smartWindow.status === 'on' ? 'On' : 'Off' }}
+            </div>
+          </div>
+
+          <div class="panel-content">
+            <div class="control-section">
+              <h3>{{ $t('power') }}</h3>
+              <div class="control-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.smartWindow.status === 'on'}"
+                       @click="controlDevice('smartWindow', 'status', 'on')"
+                       :disabled="deviceControlDisabled.smartWindow">On</button>
+                <button class="toggle-btn" :class="{'active': statusData.smartWindow.status === 'off'}"
+                       @click="controlDevice('smartWindow', 'status', 'off')"
+                       :disabled="deviceControlDisabled.smartWindow">Off</button>
+              </div>
+            </div>
+
+            <div class="device-info">
+              <div class="info-item">
+                <i class="fas fa-window-maximize"></i>
+                <span>Open: {{ statusData.smartWindow.openPercentage }}%</span>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-lock"></i>
+                <span>Lock: {{ statusData.smartWindow.lockStatus }}</span>
+              </div>
+            </div>
+
+            <div v-if="controlFeedback.smartWindow" class="control-feedback"
+                :class="{'feedback-success': controlFeedback.smartWindow.includes($t('success'))}">
+              {{ controlFeedback.smartWindow }}
+            </div>
+          </div>
+        </div>
+
+        <div class="device-detail-panel" v-if="currentDevice === 'waterHeater'">
+          <div class="panel-header">
+            <button class="back-button back-button-enhanced" @click="closeDeviceDetail">
+              <i class="fas fa-chevron-left"></i>
+              <span class="back-arrow-text">&lt;</span>
+            </button>
+            <h2>Water Heater</h2>
+            <div class="status-badge" :class="statusData.waterHeater.status === 'on' ? 'status-on' : 'status-off'">
+              {{ statusData.waterHeater.status === 'on' ? 'On' : 'Off' }}
+            </div>
+          </div>
+
+          <div class="panel-content">
+            <div class="control-section">
+              <h3>{{ $t('power') }}</h3>
+              <div class="control-toggle">
+                <button class="toggle-btn" :class="{'active': statusData.waterHeater.status === 'on'}"
+                       @click="controlDevice('waterHeater', 'status', 'on')"
+                       :disabled="deviceControlDisabled.waterHeater">On</button>
+                <button class="toggle-btn" :class="{'active': statusData.waterHeater.status === 'off'}"
+                       @click="controlDevice('waterHeater', 'status', 'off')"
+                       :disabled="deviceControlDisabled.waterHeater">Off</button>
+              </div>
+            </div>
+
+            <div class="device-info">
+              <div class="info-item">
+                <i class="fas fa-thermometer-half"></i>
+                <span>{{ statusData.waterHeater.temperature }}°C</span>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-fire"></i>
+                <span>{{ statusData.waterHeater.mode }}</span>
+              </div>
+            </div>
+
+            <div v-if="controlFeedback.waterHeater" class="control-feedback"
+                :class="{'feedback-success': controlFeedback.waterHeater.includes($t('success'))}">
+              {{ controlFeedback.waterHeater }}
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <div class="nav-item active">
+            <i class="fas fa-home"></i>
+          </div>
+          <div class="nav-item" @click="showCommandPanel = !showCommandPanel">
+            <i class="fas fa-keyboard"></i>
+          </div>
+          <div class="nav-item">
+            <i class="fas fa-user"></i>
+          </div>
+        </div>
+
+        <div class="command-panel" v-if="showCommandPanel">
+          <div class="command-panel-header">
+            <h2>{{ $t('controlInstruction') }}</h2>
+            <button class="close-button" @click="showCommandPanel = false"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="command-form">
+            <input 
+              type="text" 
+              v-model="command" 
+              class="command-input" 
+              :placeholder="$i18n.locale === 'en' ? 'Enter User Instruction. Example: Turn on the tv.' : '请输入控制指令。例如：打开电视。'"
+            >
+            <button 
+              @click="sendCommand()" 
+              class="command-button" 
+              :disabled="commandLoading"
+            >
+              {{ commandLoading ? $t('sending') : $t('sendInstruction') }}
+            </button>
+          </div>
+          <div class="voice-controls">
+            <button
+              class="voice-button"
+              :class="{ recording: isRecording }"
+              :disabled="commandLoading || voiceBusy"
+              @pointerdown.prevent="startVoiceRecording"
+              @pointerup.prevent="stopVoiceRecording"
+              @pointercancel.prevent="stopVoiceRecording"
+              @pointerleave.prevent="stopVoiceRecording"
+            >
+              <i class="fas" :class="isRecording ? 'fa-stop-circle' : 'fa-microphone'"></i>
+              <span>{{ isRecording ? ($i18n.locale === 'en' ? 'Release to send' : '松开发送') : ($i18n.locale === 'en' ? 'Hold to talk' : '按住说话') }}</span>
+            </button>
+          </div>
+          <div v-if="commandResult" 
+              class="command-result" 
+              :class="commandSuccess ? 'result-success' : 'result-error'">
+            {{ commandResult }}
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+
+  <script>
+    Vue.use(VueI18n);
+    
+    const messages = {
+      en: {
+        title: 'Smart home control panel',
+        loading: 'Loading...',
+        switchLanguage: 'Switch to Chinese',
+        lastUpdated: 'Last Updated',
+        hi: 'Hi',
+        user: 'Arpan',
+        welcomeBack: 'Welcome back',
+        myLocation: 'My Location',
+        defaultCity: 'Burdwan',
+        partlyCloudy: 'Partly Cloudy',
+        energySaving: 'Energy Saving',
+        sensorStatus: 'Sensor Data',
+        livingRoom: 'Living Room',
+        bedroom: 'Bedroom',
+        kitchen: 'Kitchen',
+        lighting: 'Lighting',
+        lightCount: '{count} spotlights',
+        deviceCount: '{count} device',
+        smartTV: 'Bravia Smart TV',
+        sony: 'Sony',
+        studio: 'Studio',
+        lgAC: 'LG AC',
+        on: 'On',
+        off: 'Off',
+        cooling: 'COOLING',
+        mode: 'MODE',
+        eco: 'ECO',
+        schedule: 'SCHEDULE',
+        history: 'HISTORY',
+        tempIndoor: 'Temp Indoor',
+        tempOut: 'Temp Out',
+        windSpeed: 'Wind Speed',
+        kmph: 'km/h',
+        temperatureSensor: 'Temperature',
+        humiditySensor: 'Humidity',
+        luminanceSensor: 'Brightness',
+        currentTemperature: 'Current Temperature',
+        currentHumidity: 'Current Humidity',
+        currentBrightness: 'Current Brightness',
+        homeApplianceStatus: 'My Devices',
+        tv: 'TV',
+        light: 'Light',
+        humidifier: 'Humidifier',
+        airConditioner: 'Air Conditioner',
+        channel: 'Channel',
+        volume: 'Volume',
+        brightness: 'Brightness',
+        power: 'Power',
+        level: 'Level',
+        humidityLevel: 'Humidity Level',
+        temperature: 'Temperature',
+        fanSpeed: 'Fan Speed',
+        cool: 'Cool',
+        heat: 'Heat',
+        low: 'Low',
+        medium: 'Medium',
+        high: 'High',
+        temp: 'Temp',
+        fan: 'Fan',
+        controlInstruction: 'Voice Control',
+        sendInstruction: 'Send',
+        sending: 'Sending...',
+        instructionExample: 'Instruction Examples',
+        mockData: '(Mock Data)',
+        processing: 'Processing...',
+        success: 'Success',
+        error: 'Error',
+        aiSuggests: 'AI Suggests',
+        confirmExecute: 'Confirm',
+        cancel: 'Cancel',
+        executeSuccess: 'Success',
+        executeFail: 'Failed',
+        instructionCanceled: 'Canceled',
+        smartCurtains: 'Smart Curtains',
+        airPurifier: 'Air Purifier',
+        robotVacuum: 'Robot Vacuum',
+        coffeeMachine: 'Coffee Machine',
+        openPercentage: 'Open Percentage',
+        airQuality: 'Air Quality',
+        cleaningMode: 'Cleaning Mode',
+        batteryLevel: 'Battery Level',
+        brewMode: 'Brew Mode',
+        standard: 'Standard',
+        quiet: 'Quiet',
+        turbo: 'Turbo',
+        manual: 'Manual',
+        auto: 'Auto',
+        espresso: 'Espresso',
+        latte: 'Latte',
+        americano: 'Americano',
+        startBrewing: 'Start Brewing',
+        brewing: 'Brewing',
+        pollutionSensor: 'Pollution',
+        currentPollution: 'Current Pollution'
+      },
+      zh: {
+        title: '智能家居控制面板',
+        loading: '加载中...',
+        switchLanguage: '切换到英文',
+        lastUpdated: '最后更新',
+        hi: '你好',
+        user: '阿潘',
+        welcomeBack: '欢迎回来',
+        myLocation: '我的位置',
+        defaultCity: '伯德万',
+        partlyCloudy: '多云',
+        energySaving: '节能',
+        sensorStatus: '传感器数据',
+        livingRoom: '客厅',
+        bedroom: '卧室',
+        kitchen: '厨房',
+        lighting: '照明',
+        lightCount: '{count}个射灯',
+        deviceCount: '{count}个设备',
+        smartTV: 'Bravia智能电视',
+        sony: '索尼',
+        studio: '音响',
+        lgAC: 'LG空调',
+        on: '开',
+        off: '关',
+        cooling: '制冷',
+        mode: '模式',
+        eco: '节能',
+        schedule: '日程',
+        history: '历史',
+        tempIndoor: '室内温度',
+        tempOut: '室外温度',
+        windSpeed: '风速',
+        kmph: '公里/小时',
+        temperatureSensor: '温度',
+        humiditySensor: '湿度',
+        luminanceSensor: '亮度',
+        currentTemperature: '当前温度',
+        currentHumidity: '当前湿度',
+        currentBrightness: '当前亮度',
+        homeApplianceStatus: '我的设备',
+        tv: '电视',
+        light: '灯光',
+        humidifier: '加湿器',
+        airConditioner: '空调',
+        channel: '频道',
+        volume: '音量',
+        brightness: '亮度',
+        power: '电源',
+        level: '级别',
+        humidityLevel: '湿度级别',
+        mode: '模式',
+        temperature: '温度',
+        fanSpeed: '风速',
+        cool: '制冷',
+        heat: '制热',
+        low: '低',
+        medium: '中',
+        high: '高',
+        temp: '温度',
+        fan: '风速',
+        controlInstruction: '语音控制',
+        sendInstruction: '发送',
+        sending: '发送中...',
+        instructionExample: '指令示例',
+        mockData: '(模拟数据)',
+        processing: '处理中...',
+        success: '成功',
+        error: '错误',
+        aiSuggests: 'AI建议',
+        confirmExecute: '确认',
+        cancel: '取消',
+        executeSuccess: '成功',
+        executeFail: '失败',
+        instructionCanceled: '已取消',
+        smartCurtains: '智能窗帘',
+        airPurifier: '空气净化器',
+        robotVacuum: '扫地机器人',
+        coffeeMachine: '咖啡机',
+        openPercentage: '开启百分比',
+        airQuality: '空气质量',
+        cleaningMode: '清洁模式',
+        batteryLevel: '电池电量',
+        brewMode: '冲泡模式',
+        standard: '标准',
+        quiet: '安静',
+        turbo: '强力',
+        manual: '手动',
+        auto: '自动',
+        espresso: '意式浓缩',
+        latte: '拿铁',
+        americano: '美式',
+        startBrewing: '开始冲泡',
+        brewing: '冲泡中',
+        pollutionSensor: '污染',
+        currentPollution: '当前污染指数'
+      }
+    };
+
+    const i18n = new VueI18n({
+      locale: 'en',
+      messages,
+    });
+
+    const API_BASE = 'https://api.smartintent.org';
+    const API_8080 = API_BASE;
+    const API_5001 = (window.SmartIntentConfig && window.SmartIntentConfig.voiceApiBaseUrl) || 'https://voice.smartintent.org';
+
+    const mockData = {
+      temperatureSensor: { currentTemperature: 28 },
+      pollutionSensor: { currentPollution: 100 },
+      airConditioner: { status: "off", temperature: 22, mode: "cool", fanSpeed: "medium" },
+      humidifier: { status: "off", level: 1 },
+      humiditySensor: { currentHumidity: 30 },
+      brightnessSensor: { currentBrightness: 60 },
+      light: { status: "off", brightness: 1 },
+      tv: { status: "off", channel: 1, volume: 10 },
+      smartCurtains: { status: "off", openPercentage: 100 },
+      airPurifier: { status: "off", mode: "auto", fanSpeed: "medium", airQuality: 150 },
+      robotVacuum: { status: "off", cleaningMode: "standard", batteryLevel: 80 },
+      coffeeMachine: { status: "off", brewMode: "Espresso" },
+      noiseSensor: { currentNoise: 35, unit: "dB", location: "window" },
+      indoorPollutionSensor: { currentPollution: 80, unit: "AQI", location: "indoor" },
+      outdoorPollutionSensor: { currentPollution: 90, unit: "AQI", location: "outdoor" },
+      co2Sensor: { currentCO2: 800, unit: "ppm", location: "indoor" },
+      smartWindow: { status: "off", openPercentage: 0, lockStatus: "unlocked" },
+      waterHeater: { status: "off", mode: "keep_warm", temperature: 45 }
+    };
+
+    new Vue({
+      i18n,
+      el: '#app',
+      data: {
+        statusData: JSON.parse(JSON.stringify(mockData)),
+        loading: false,
+        error: null,
+        command: '',
+        commandResult: '',
+        commandLoading: false,
+        commandSuccess: true,
+        lastUpdated: new Date().toLocaleTimeString() + ' (模拟数据)',
+        useMockData: false,
+        intervalId: null,
+        intentResult: null,
+        intentSummary: '',
+        rulePayload: null,
+        isRecording: false,
+        voiceBusy: false,
+        mediaStream: null,
+        mediaRecorder: null,
+        audioChunks: [],
+        
+        currentDevice: '',
+        showCommandPanel: false,
+        
+        deviceControlDisabled: {
+          tv: false,
+          light: false,
+          humidifier: false,
+          ac: false,
+          smartCurtains: false,
+          airPurifier: false,
+          robotVacuum: false,
+          coffeeMachine: false,
+          smartWindow: false,
+          waterHeater: false
+        },
+        
+        controlFeedback: {
+          tv: '',
+          light: '',
+          humidifier: '',
+          ac: '',
+          smartCurtains: '',
+          airPurifier: '',
+          robotVacuum: '',
+          coffeeMachine: '',
+          smartWindow: '',
+          waterHeater: ''
+        },
+        
+        deviceUrls: {
+              ac: `${API_8080}/ac/control`,
+              light: `${API_8080}/light/control`,
+              tv: `${API_8080}/tv/control`,
+              humidifier: `${API_8080}/humidifier/control`,
+              coffeeMachine: `${API_8080}/coffee/control`,
+              smartCurtains: `${API_8080}/curtains/control`,
+              robotVacuum: `${API_8080}/robot/control`,
+              airPurifier: `${API_8080}/airpurifier/control`,
+              smartWindow: `${API_8080}/window/control`,
+              waterHeater: `${API_8080}/water-heater/control`
+        },
+        debounceTimers: {
+          tv: null,
+          light: null,
+          humidifier: null,
+          ac: null,
+          smartCurtains: null,
+          airPurifier: null,
+          robotVacuum: null,
+          coffeeMachine: null,
+          smartWindow: null,
+          waterHeater: null
+        }
+      },
+      methods: {
+        showDeviceDetail(device) {
+          this.currentDevice = device;
+        },
+        
+        closeDeviceDetail() {
+          this.currentDevice = '';
+        },
+
+        openBackendSettings() {
+          if (window.AndroidBridge && typeof window.AndroidBridge.showBackendSettings === 'function') {
+            window.AndroidBridge.showBackendSettings();
+            return;
+          }
+          alert('请在 Android App 中设置后端地址');
+        },
+
+        reloadAppPage() {
+          if (window.AndroidBridge && typeof window.AndroidBridge.reloadPage === 'function') {
+            window.AndroidBridge.reloadPage();
+            return;
+          }
+          window.location.reload();
+        },
+        
+        startBrewing() {
+          this.controlFeedback.coffeeMachine = this.$t('brewing') + '...';
+          setTimeout(() => {
+            this.controlFeedback.coffeeMachine = `${this.$t('success')}: ${this.statusData.coffeeMachine.brewMode} ${this.$t('brewing')} complete`;
+            setTimeout(() => {
+              this.controlFeedback.coffeeMachine = '';
+            }, 3000);
+          }, 2000);
+        },
+        
+        toggleLanguage: function() {
+          this.$i18n.locale = this.$i18n.locale === 'en' ? 'zh' : 'en';
+          localStorage.setItem('preferredLanguage', this.$i18n.locale);
+        },
+        
+        fetchStatus: function() {
+          if (this.useMockData) {
+            const mockDataText = this.$t('mockData') || '(模拟数据)';
+            this.lastUpdated = new Date().toLocaleTimeString() + ' ' + mockDataText;
+            return;
+          }
+          
+          this.error = null;
+          
+          fetch(`${API_8080}/all-status`)
+            .then(response => {
+              if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+              }
+              return response.json();
+            })
+            .then(data => {
+              this.statusData = Object.assign(JSON.parse(JSON.stringify(mockData)), data);
+
+              
+              if (!this.statusData.brightnessSensor) {
+                this.statusData.brightnessSensor = { currentBrightness: 60 };
+              }
+              
+              this.lastUpdated = new Date().toLocaleTimeString();
+              this.error = null;
+            })
+            .catch(err => {
+              console.error('Failed to get status:', err);
+              this.error = `Can not connect to API: ${err.message}`;
+              
+              if (!this.useMockData) {
+                this.useMockData = true;
+                this.statusData = JSON.parse(JSON.stringify(mockData));
+                const mockDataText = this.$t('mockData') || '(模拟数据)';
+                this.lastUpdated = new Date().toLocaleTimeString() + ' ' + mockDataText;
+              }
+            });
+        },
+        
+        debounce: function(fn, delay, deviceId) {
+          clearTimeout(this.debounceTimers[deviceId]);
+          this.debounceTimers[deviceId] = setTimeout(fn, delay);
+        },
+        
+        controlDevice: function(deviceId, parameter, value) {
+          this.deviceControlDisabled[deviceId] = true;
+          this.controlFeedback[deviceId] = this.$t('processing');
+          
+          let controlData = {};
+          
+          if (deviceId === 'tv') {
+            if (parameter === 'status') {
+              controlData = {
+                message: `Turn ${value} TV`,
+                deviceId: "tv",
+                status: value,
+                action: value === 'on' ? 'turn_on' : 'turn_off',
+                channel: null,
+                volume: null,
+              };
+              this.statusData.tv.status = value;
+            } else if (parameter === 'channel') {
+              value = Math.max(1, Math.min(20, value));
+              controlData = {
+                message: `Set TV channel to ${value}`,
+                deviceId: "tv",
+                status: "on",
+                action: "turn_on",
+                channel: value,
+                volume: null
+              };
+              this.statusData.tv.channel = value;
+            } else if (parameter === 'volume') {
+              value = Math.max(0, Math.min(100, value));
+              controlData = {
+                message: `Set TV volume to ${value}`,
+                deviceId: "tv",
+                status: "on",
+                action: "turn_on",
+                channel: null,
+                volume: value
+              };
+              this.statusData.tv.volume = value;
+            }
+          } else if (deviceId === 'light') {
+            if (parameter === 'status') {
+              controlData = {
+                message: `Turn ${value} light`,
+                deviceId: "light",
+                status: value,
+                action: value === 'on' ? 'turn_on' : 'turn_off',
+                brightness: null
+              };
+              this.statusData.light.status = value;
+            } else if (parameter === 'brightness') {
+              value = Math.max(1, Math.min(5, value));
+              controlData = {
+                message: `Set light brightness to ${value}`,
+                deviceId: "light",
+                status: "on",
+                action: "turn_on",
+                brightness: value
+              };
+              this.statusData.light.brightness = value;
+            }
+          } else if (deviceId === 'humidifier') {
+            if (parameter === 'status') {
+              controlData = {
+                message: `Turn ${value} humidifier`,
+                deviceId: "humidifier",
+                status: value,
+                action: value === 'on' ? 'turn_on' : 'turn_off',
+                level: null
+              };
+              this.statusData.humidifier.status = value;
+            } else if (parameter === 'level') {
+              value = Math.max(1, Math.min(5, value));
+              controlData = {
+                message: `Set humidifier level to ${value}`,
+                deviceId: "humidifier",
+                status: "on",
+                action: "turn_on",
+                level: value
+              };
+              this.statusData.humidifier.level = value;
+            }
+          } else if (deviceId === 'ac') {
+            if (parameter === 'status') {
+              controlData = {
+                message: `Turn ${value} air conditioner`,
+                deviceId: "ac",
+                status: value,
+                action: value === 'on' ? 'turn_on' : 'turn_off',
+                temperature: null,
+                mode: null,
+                fanSpeed: null
+              };
+              this.statusData.airConditioner.status = value;
+            } else if (parameter === 'temperature') {
+              value = Math.max(16, Math.min(30, value));
+              controlData = {
+                message: `Set AC temperature to ${value}°C`,
+                deviceId: "ac",
+                status: "on",
+                action: "turn_on",
+                temperature: value,
+                mode: null,
+                fanSpeed: null
+              };
+              this.statusData.airConditioner.temperature = value;
+            } else if (parameter === 'mode') {
+              controlData = {
+                message: `Set AC mode to ${value}`,
+                deviceId: "ac",
+                status: "on",
+                action: "turn_on",
+                temperature: null,
+                mode: value,
+                fanSpeed: null
+              };
+              this.statusData.airConditioner.mode = value;
+            } else if (parameter === 'fanSpeed') {
+              controlData = {
+                message: `Set AC fan speed to ${value}`,
+                deviceId: "ac",
+                status: "on",
+                action: "turn_on",
+                temperature: null,
+                mode: null,
+                fanSpeed: value
+              };
+              this.statusData.airConditioner.fanSpeed = value;
+            }
+          } else if (deviceId === 'smartCurtains') {
+            if (parameter === 'status') {
+              controlData = {
+                message: `Turn ${value} smart curtains`,
+                deviceId: "SmartCurtains",
+                status: value,
+                action: value === 'on' ? 'turn_on' : 'turn_off',
+                openPercentage: null
+              };
+              this.statusData.smartCurtains.status = value;
+            } else if (parameter === 'openPercentage') {
+              value = Math.max(0, Math.min(100, value));
+              controlData = {
+                message: `Set curtains open percentage to ${value}%`,
+                deviceId: "SmartCurtains",
+                status: "on",
+                action: "turn_on",
+                openPercentage: value
+              };
+              this.statusData.smartCurtains.openPercentage = value;
+            }
+          } else if (deviceId === 'airPurifier') {
+            if (parameter === 'status') {
+              controlData = {
+                message: `Turn ${value} air purifier`,
+                deviceId: "airPurifier",
+                status: value,
+                action: value === 'on' ? 'turn_on' : 'turn_off',
+                mode: null,
+                fanSpeed: null
+              };
+              this.statusData.airPurifier.status = value;
+            } else if (parameter === 'mode') {
+              controlData = {
+                message: `Set air purifier mode to ${value}`,
+                deviceId: "airPurifier",
+                status: "on",
+                action: "turn_on",
+                mode: value,
+                fanSpeed: null
+              };
+              this.statusData.airPurifier.mode = value;
+            } else if (parameter === 'fanSpeed') { 
+              controlData = {
+                message: `Set air purifier fan speed to ${value}`,
+                deviceId: "airPurifier",
+                status: "on",
+                action: "turn_on",
+                mode: this.statusData.airPurifier.mode,
+                fanSpeed: value
+              };
+              this.statusData.airPurifier.fanSpeed = value;
+            }
+          } else if (deviceId === 'robotVacuum') {
+            if (parameter === 'status') {
+              controlData = {
+                message: `Turn ${value} robot vacuum`,
+                deviceId: "robotVacuum",
+                status: value,
+                action: value === 'on' ? 'turn_on' : 'turn_off',
+                cleaningMode: null
+              };
+              this.statusData.robotVacuum.status = value;
+            } else if (parameter === 'cleaningMode') {
+              controlData = {
+                message: `Set robot vacuum cleaning mode to ${value}`,
+                deviceId: "robotVacuum",
+                status: "on",
+                action: "turn_on",
+                cleaningMode: value
+              };
+              this.statusData.robotVacuum.cleaningMode = value;
+            }
+          } else if (deviceId === 'coffeeMachine') {
+            if (parameter === 'status') {
+              controlData = {
+                message: `Turn ${value} coffee machine`,
+                deviceId: "coffeeMachine",
+                status: value,
+                action: value === 'on' ? 'turn_on' : 'turn_off',
+                brewMode: null
+              };
+              this.statusData.coffeeMachine.status = value;
+            } else if (parameter === 'brewMode') {
+              controlData = {
+                message: `Set coffee machine brew mode to ${value}`,
+                deviceId: "coffeeMachine",
+                status: "on",
+                action: "turn_on",
+                brewMode: value
+              };
+              this.statusData.coffeeMachine.brewMode = value;
+            } 
+          } else if (deviceId === 'smartWindow') {
+            if (parameter === 'status') {
+              controlData = {
+                message: `Turn ${value} smart window`,
+                deviceId: "smartWindow",
+                status: value,
+                action: value === 'on' ? 'turn_on' : 'turn_off',
+                openPercentage: value === 'on' ? 60 : null,
+                lockStatus: null
+              };
+
+              this.statusData.smartWindow.status = value;
+              this.statusData.smartWindow.openPercentage = value === 'on' ? 60 : 0;
+            }
+          } else if (deviceId === 'waterHeater') {
+            if (parameter === 'status') {
+              controlData = {
+                message: `Turn ${value} water heater`,
+                deviceId: "waterHeater",
+                status: value,
+                action: value === 'on' ? 'turn_on' : 'turn_off',
+                mode: value === 'on' ? 'heating' : null,
+                temperature: value === 'on' ? 55 : null
+              };
+
+              this.statusData.waterHeater.status = value;
+              if (value === 'on') {
+                this.statusData.waterHeater.mode = 'heating';
+                this.statusData.waterHeater.temperature = 55;
+              }
+            }
+          }
+          
+          this.debounce(() => {
+            const url = this.deviceUrls[deviceId];
+            
+            if (this.useMockData) {
+              setTimeout(() => {
+                this.controlFeedback[deviceId] = `${this.$t('success')}: ${controlData.message}`;
+                setTimeout(() => {
+                  this.controlFeedback[deviceId] = '';
+                  this.deviceControlDisabled[deviceId] = false;
+                }, 1500);
+              }, 500);
+              return;
+            }
+            
+            fetch(url, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify(controlData)
+            })
+              .then(response => {
+                if (!response.ok) {
+                  throw new Error(`Failed with status: ${response.status}`);
+                }
+                return response.json();
+              })
+              .then(data => {
+                this.controlFeedback[deviceId] = `${this.$t('success')}: ${controlData.message}`;
+                this.fetchStatus();
+              })
+              .catch(err => {
+                this.controlFeedback[deviceId] = `${this.$t('error')}: ${err.message}`;
+                console.error(`Failed to control ${deviceId}:`, err);
+              })
+              .finally(() => {
+                setTimeout(() => {
+                  this.controlFeedback[deviceId] = '';
+                  this.deviceControlDisabled[deviceId] = false;
+                }, 3000);
+              });
+          }, 300, deviceId);
+          
+          localStorage.setItem('smartHomeStatus', JSON.stringify(this.statusData));
+        },
+
+        startVoiceRecording: async function() {
+          if (this.commandLoading || this.voiceBusy || this.isRecording) return;
+          if (window.AndroidBridge && typeof window.AndroidBridge.startVoiceRecording === 'function') {
+            this.commandSuccess = true;
+            this.commandResult = this.$i18n.locale === 'en' ? 'Recording...' : '录音中，松开发送...';
+            this.isRecording = true;
+            window.AndroidBridge.startVoiceRecording();
+            return;
+          }
+
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+            this.commandSuccess = false;
+            this.commandResult = this.$i18n.locale === 'en'
+              ? 'Voice recording is not supported by this WebView.'
+              : '当前 WebView 不支持录音。';
+            return;
+          }
+
+          try {
+            this.voiceBusy = true;
+            this.commandSuccess = true;
+            this.commandResult = this.$i18n.locale === 'en' ? 'Recording...' : '录音中，松开发送...';
+            const stream = await navigator.mediaDevices.getUserMedia({
+              audio: {
+                echoCancellation: true,
+                noiseSuppression: true,
+                autoGainControl: true
+              }
+            });
+
+            this.mediaStream = stream;
+            this.audioChunks = [];
+            this.mediaRecorder = new MediaRecorder(stream);
+
+            this.mediaRecorder.ondataavailable = event => {
+              if (event.data && event.data.size > 0) {
+                this.audioChunks.push(event.data);
+              }
+            };
+
+            this.mediaRecorder.onstop = () => {
+              this.uploadRecordedAudio();
+            };
+
+            this.mediaRecorder.start();
+            this.isRecording = true;
+          } catch (err) {
+            console.error('start voice recording failed:', err);
+            this.commandSuccess = false;
+            this.commandResult = this.$i18n.locale === 'en'
+              ? `Start recording failed: ${err.message}`
+              : `录音启动失败: ${err.message}`;
+            this.cleanupVoiceRecording();
+          } finally {
+            this.voiceBusy = false;
+          }
+        },
+
+        stopVoiceRecording: function() {
+          if (window.AndroidBridge && typeof window.AndroidBridge.stopVoiceRecording === 'function') {
+            if (!this.isRecording) return;
+            this.isRecording = false;
+            this.voiceBusy = true;
+            this.commandResult = this.$i18n.locale === 'en' ? 'Uploading voice...' : '正在上传语音...';
+            window.AndroidBridge.stopVoiceRecording();
+            return;
+          }
+
+          if (!this.isRecording || !this.mediaRecorder) return;
+          this.isRecording = false;
+          this.voiceBusy = true;
+          this.commandResult = this.$i18n.locale === 'en' ? 'Uploading voice...' : '正在上传语音...';
+          try {
+            this.mediaRecorder.stop();
+          } catch (err) {
+            console.error('stop voice recording failed:', err);
+            this.commandSuccess = false;
+            this.commandResult = this.$i18n.locale === 'en'
+              ? `Stop recording failed: ${err.message}`
+              : `停止录音失败: ${err.message}`;
+            this.cleanupVoiceRecording();
+            this.voiceBusy = false;
+          }
+        },
+
+        uploadRecordedAudio: async function() {
+          try {
+            if (!this.audioChunks.length) {
+              throw new Error(this.$i18n.locale === 'en' ? 'No audio captured.' : '没有录到音频。');
+            }
+
+            const mimeType = this.mediaRecorder && this.mediaRecorder.mimeType ? this.mediaRecorder.mimeType : 'audio/webm';
+            const audioBlob = new Blob(this.audioChunks, { type: mimeType });
+            const formData = new FormData();
+            formData.append('audio', audioBlob, mimeType.includes('mp4') ? 'speech.m4a' : 'speech.webm');
+
+            const response = await fetch(`${API_5001}/transcribe`, {
+              method: 'POST',
+              body: formData
+            });
+
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+              throw new Error(data.error || `HTTP error! status: ${response.status}`);
+            }
+
+            const recognizedText = (data.recognizedText || data.text || '').trim();
+            if (!recognizedText) {
+              throw new Error(this.$i18n.locale === 'en' ? 'No speech was recognized.' : '后端没有识别到内容。');
+            }
+
+            this.command = recognizedText;
+            this.commandResult = this.$i18n.locale === 'en' ? 'Voice recognized, executing...' : '语音识别完成，正在执行...';
+            this.sendCommand(recognizedText);
+          } catch (err) {
+            console.error('voice recognition failed:', err);
+            this.commandSuccess = false;
+            this.commandResult = this.$i18n.locale === 'en'
+              ? `Voice recognition failed: ${err.message}`
+              : `语音识别失败: ${err.message}`;
+          } finally {
+            this.cleanupVoiceRecording();
+            this.voiceBusy = false;
+          }
+        },
+
+        cleanupVoiceRecording: function() {
+          if (this.mediaStream) {
+            this.mediaStream.getTracks().forEach(track => track.stop());
+          }
+          this.mediaStream = null;
+          this.mediaRecorder = null;
+          this.audioChunks = [];
+          this.isRecording = false;
+        },
+
+        receiveNativeVoiceResult: function(success, text, message) {
+          this.isRecording = false;
+          this.voiceBusy = false;
+          if (!success) {
+            this.commandSuccess = false;
+            this.commandResult = message || (this.$i18n.locale === 'en' ? 'Voice recognition failed.' : '语音识别失败。');
+            return;
+          }
+
+          const recognizedText = (text || '').trim();
+          if (!recognizedText) {
+            this.commandSuccess = false;
+            this.commandResult = this.$i18n.locale === 'en' ? 'No speech was recognized.' : '后端没有识别到内容。';
+            return;
+          }
+
+          this.command = recognizedText;
+          this.commandResult = this.$i18n.locale === 'en' ? 'Voice recognized, executing...' : '语音识别完成，正在执行...';
+          this.sendCommand(recognizedText);
+        },
+        
+        sendCommand: function(instructionOverride) {
+          const rawInstruction = typeof instructionOverride === 'string' ? instructionOverride : this.command;
+          const instruction = (rawInstruction || '').trim();
+          if (!instruction) return;
+
+          this.commandLoading = true;
+          this.commandResult = '';
+          this.commandSuccess = true;
+          this.intentResult = null;
+          this.intentSummary = '';
+          this.rulePayload = null;
+
+          const loadingMessages = this.$i18n.locale === 'en' ?
+            ['Analyzing command...', 'Preparing execution...', 'Contacting backend...'] :
+            ['正在分析指令...', '正在准备执行...', '正在连接后端...'];
+
+          let index = 0;
+          const thinkingInterval = setInterval(() => {
+            this.commandResult = loadingMessages[index % loadingMessages.length];
+            index++;
+          }, 1000);
+
+          if (this.useMockData) {
+            setTimeout(() => {
+              clearInterval(thinkingInterval);
+              this.commandResult = this.$i18n.locale === 'en' ?
+                `Command received: ${instruction}` :
+                `收到指令: ${instruction}`;
+              this.commandSuccess = true;
+              this.commandLoading = false;
+              this.command = '';
+            }, 1000);
+            return;
+          }
+
+          fetch(`${API_8080}/command`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              userInstruction: instruction,
+              timestamp: new Date().toLocaleTimeString('en-GB', { hour12: false })
+            })
+          })
+            .then(response => {
+              if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+              }
+              return response.json();
+            })
+            .then(data => {
+              console.log('FULL /command response =', data);
+              console.log('intent_result =', data.intent_result);
+              console.log('rule_payload =', data.rule_payload);
+              console.log('summary =', data.summary);
+
+              this.intentResult = null;
+              this.rulePayload = null;
+              this.intentSummary = '';
+
+              const intentResult = data.intent_result || null;
+              const intentActions = intentResult && Array.isArray(intentResult.result) ? intentResult.result : [];
+              const rulePayload = data.rule_payload || null;
+              this.intentResult = intentResult;
+              this.rulePayload = rulePayload;
+              this.intentSummary = (intentResult && intentResult.message) || data.summary || '';
+
+              if (this.intentSummary) {
+                this.commandResult = `${this.$t('aiSuggests')}: "${this.intentSummary}"`;
+              }
+
+              if (!data.allError && intentActions.length > 0) {
+                return this.executeIntentActions(intentActions);
+              }
+
+              if (!data.allError && rulePayload) {
+                return this.confirmRulePayload(rulePayload);
+              }
+
+              this.commandSuccess = false;
+              this.commandResult = this.intentSummary || (
+                this.$i18n.locale === 'en' ? 'No executable action was returned.' : '后端没有返回可执行动作。'
+              );
+            })
+            .catch(err => {
+              this.commandResult = this.$i18n.locale === 'en' ?
+                `Failed: ${err.message}` : 
+                `失败: ${err.message}`;
+              this.commandSuccess = false;
+            })
+            .finally(() => {
+              clearInterval(thinkingInterval);
+              this.commandLoading = false;
+              this.command = '';
+            });
+        },
+        executeIntentActions: function(actions) {
+          this.commandResult = this.$i18n.locale === 'en' ? 'Executing command...' : '正在执行指令...';
+          return fetch(`${API_8080}/execute-intent`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ result: actions })
+          })
+            .then(response => {
+              if (!response.ok) throw new Error(`Execution failed! status: ${response.status}`);
+              return response.json();
+            })
+            .then(() => {
+              this.commandResult = `✅ ${this.$t('executeSuccess')}`;
+              this.commandSuccess = true;
+              this.fetchStatus();
+            });
+        },
+        confirmRulePayload: function(rulePayload) {
+          const plainRulePayload = JSON.parse(JSON.stringify(rulePayload));
+          this.commandResult = this.$i18n.locale === 'en' ? 'Saving rule...' : '正在保存规则...';
+          return fetch(`${API_8080}/confirm-rule`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ rule_payload: plainRulePayload })
+          })
+            .then(async response => {
+              const data = await response.json().catch(() => ({}));
+              if (!response.ok) {
+                throw new Error(data.error || `Rule save failed! status: ${response.status}`);
+              }
+              return data;
+            })
+            .then(() => {
+              this.commandResult = `✅ ${this.$i18n.locale === 'en' ? 'Rule saved successfully' : '规则已保存成功'}`;
+              this.commandSuccess = true;
+              this.fetchStatus();
+            });
+        }
+
+      },
+      computed: {
+        getACModeNameLocalized: function() {
+          const mode = this.statusData.airConditioner.mode;
+          if (mode === 'cool') return this.$t('cool');
+          if (mode === 'heat') return this.$t('heat');
+          return mode || 'unknown';
+        },
+        getFanSpeedNameLocalized: function() {
+          const speed = this.statusData.airConditioner.fanSpeed;
+          if (speed === 'low') return this.$t('low');
+          if (speed === 'medium') return this.$t('medium');
+          if (speed === 'high') return this.$t('high');
+          return speed || 'unknown';
+        }
+      },
+      mounted: function() {
+        window.SmartIntentReceiveVoiceResult = (success, text, message) => {
+          this.receiveNativeVoiceResult(success, text, message);
+        };
+
+        window.SmartIntentAppBack = () => {
+          if (this.currentDevice) {
+            this.closeDeviceDetail();
+            return true;
+          }
+          if (this.showCommandPanel) {
+            this.showCommandPanel = false;
+            return true;
+          }
+          return false;
+        };
+
+        const savedLanguage = localStorage.getItem('preferredLanguage');
+        if (savedLanguage) {
+          this.$i18n.locale = savedLanguage;
+        } else {
+          const browserLang = navigator.language || navigator.userLanguage;
+          if (browserLang.startsWith('zh')) {
+            this.$i18n.locale = 'zh';
+          }
+        }
+        
+        this.fetchStatus();
+        
+        this.intervalId = setInterval(this.fetchStatus, 5000);
+      },
+      beforeDestroy: function() {
+        if (window.SmartIntentReceiveVoiceResult) {
+          window.SmartIntentReceiveVoiceResult = null;
+        }
+
+        if (window.SmartIntentAppBack) {
+          window.SmartIntentAppBack = null;
+        }
+
+        if (this.intervalId) {
+          clearInterval(this.intervalId);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+[
+  {
+    "index": 1,
+    "userInstruction": "It's so stuffy in here, I'm having trouble catching my breath. Never let it get this bad again.",
+    "raw_response": "",
+    "parsed_success": false,
+    "schema_valid": false,
+    "prediction": {
+      "needsClarification": false,
+      "message": "",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "co2Sensor",
+          "operator": ">=",
+          "value": 1350
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": null,
+    "error": "timed out",
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": false,
+    "instruction_language": "en",
+    "message_language": "unknown",
+    "lc_correct": false
+  }
+]

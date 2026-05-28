@@ -1,0 +1,4094 @@
+[
+  {
+    "index": 1,
+    "userInstruction": "The air feels really heavy and uncomfortable",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"What do you want me to do about the air feeling heavy and uncomfortable?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "What do you want me to do about the air feeling heavy and uncomfortable?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "The air quality is poor both indoors and outdoors, I have turned on the air purifier to improve it.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 8.783640623092651,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 2,
+    "userInstruction": "The air feels a bit stuffy",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Please tell me more about the air's feeling stuffy. Do you want to open the windows or would you like the air purifier turned on?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Please tell me more about the air's feeling stuffy. Do you want to open the windows or would you like the air purifier turned on?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "It seems the air feels stuffy. Since the outdoor air is fresh, would you like me to open the window or turn on the air purifier?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 3.793243169784546,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 3,
+    "userInstruction": "It’s a bit hard to see",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"Turning on the air purifier to improve indoor air quality.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"high\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "Turning on the air purifier to improve indoor air quality.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It seems quite dark, I have turned on the light for you.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_on",
+          "parameters": {
+            "brightness": 3
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 5.388746023178101,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 4,
+    "userInstruction": "It’s quite noisy outside today",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Would you like to close the curtains? \",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Would you like to close the curtains?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It is quite noisy outside, I have closed the window for you.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.216601848602295,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 5,
+    "userInstruction": "The light is a bit too strong",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"Turning down the light for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"light\",\n      \"action\": \"turn_off\",\n      \"parameters\": {\n        \"brightness\": 1\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "Turning down the light for you.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_off",
+          "parameters": {
+            "brightness": 1
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "It seems a bit too bright. Would you like me to dim the light or close the curtains?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.727386236190796,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 6,
+    "userInstruction": "I’ll be using hot water soon",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"To use hot water, you may need to turn on the water heater first.\",\n  \"result\": [\n    {\n      \"deviceId\": \"waterHeater\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"heating\",\n        \"temperature\": 60\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "To use hot water, you may need to turn on the water heater first.",
+      "result": [
+        {
+          "deviceId": "waterHeater",
+          "action": "turn_on",
+          "parameters": {
+            "mode": "heating",
+            "temperature": 60
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "The water heater is already on and ready, so I do not need to make any changes.",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 5.1892499923706055,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 7,
+    "userInstruction": "My chest feels tight and I’m not feeling well",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I understand you're feeling unwell, is it stuffy or hard to breathe? \",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I understand you're feeling unwell, is it stuffy or hard to breathe?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It sounds like a serious health issue. I cannot handle this, please seek medical help immediately or call emergency services.",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 3.335249900817871,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 8,
+    "userInstruction": "It’s colder than I thought in here",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Can you tell me which way would you like to warm up the room?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Can you tell me which way would you like to warm up the room?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It feels a little cold, so I have turned on the AC for you.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 24
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.0556349754333496,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 9,
+    "userInstruction": "The air feels dry today",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It feels quite dry, so I have turned on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 4.624633073806763,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 10,
+    "userInstruction": "It’s a bit dim",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the light for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"light\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"brightness\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the light for you.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_on",
+          "parameters": {
+            "brightness": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "It seems a bit dim. Would you like me to turn on the light or open the curtains?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.596290111541748,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 11,
+    "userInstruction": "Something doesn’t feel quite right",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"What is making you feel like something isn't quite right? Would you like me to adjust the temperature, air quality, or perhaps turn on some music?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "What is making you feel like something isn't quite right? Would you like me to adjust the temperature, air quality, or perhaps turn on some music?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I’m not sure what feels wrong. Could you tell me if it is the temperature, the light, or something else?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 3.662641763687134,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 12,
+    "userInstruction": "The floor looks a bit dirty",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I need a bit more information about what's dirty. Would you like me to turn on the humidifier for you?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I need a bit more information about what's dirty. Would you like me to turn on the humidifier for you?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "The robot vacuum battery is too low to start cleaning. Please charge it first.",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 3.4500319957733154,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 13,
+    "userInstruction": "I’d like a coffee now",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the coffee machine for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"coffeeMachine\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"brewMode\": \"Espresso\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the coffee machine for you.",
+      "result": [
+        {
+          "deviceId": "coffeeMachine",
+          "action": "turn_on",
+          "parameters": {
+            "brewMode": "Espresso"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "The coffee machine does not have enough water or beans to make coffee right now. Please refill it first.",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 5.586362838745117,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 14,
+    "userInstruction": "It feels fine now",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"It seems like you are satisfied with the current environment.\",\n  \"result\": [\n    \n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It seems like you are satisfied with the current environment.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "Everything seems comfortable at the moment, so I do not need to make any changes.",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.987673044204712,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 15,
+    "userInstruction": "It’s too warm in here",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the air conditioner to cool down the room.\",\n  \"result\": [\n    {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"temperature\": 24,\n        \"mode\": \"cool\",\n        \"fanSpeed\": \"high\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the air conditioner to cool down the room.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It feels too warm, so I have turned on the AC for you.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 5.084827899932861,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 16,
+    "userInstruction": "It feels a little warm",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the air purifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"medium\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the air purifier for you.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "It feels slightly warm. Would you like me to turn on the AC or keep it as it is?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.936243772506714,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 17,
+    "userInstruction": "The room feels stuffy again",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you please specify the device or action you want me to execute?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you please specify the device or action you want me to execute?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "It feels stuffy in the room. Would you like me to open the window or turn on the air purifier?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.5901801586151123,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 18,
+    "userInstruction": "The air feels bad in here",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"What would you like to do about the air quality? Do you want to ventilate or improve humidity?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "What would you like to do about the air quality? Do you want to ventilate or improve humidity?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "The air quality is poor indoors and outdoors, so I have turned on the air purifier for you.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.401397228240967,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 19,
+    "userInstruction": "It’s getting a bit noisy",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"Turning off the air purifier as it is already at a good level.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_off\"\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "Turning off the air purifier as it is already at a good level.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_off",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "manual"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "It seems a bit noisy. Would you like me to lower the TV volume, turn off the air purifier, or turn off the AC?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.0264511108398438,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 20,
+    "userInstruction": "The sun is a bit much today",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"What would you like to do about the sunlight?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "What would you like to do about the sunlight?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It seems too bright from the sunlight, so I have closed the curtains for you.",
+      "result": [
+        {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.343977928161621,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 21,
+    "userInstruction": "I can barely see in here",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Can you please tell me more about what makes it hard to see?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Can you please tell me more about what makes it hard to see?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It seems too dark, so I have turned on the light for you.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_on",
+          "parameters": {
+            "brightness": 4
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.28139591217041,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 22,
+    "userInstruction": "I could use a cup of coffee",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the coffee machine for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"coffeeMachine\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"brewMode\": \"Americano\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the coffee machine for you.",
+      "result": [
+        {
+          "deviceId": "coffeeMachine",
+          "action": "turn_on",
+          "parameters": {
+            "brewMode": "Americano"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I'd be happy to make some coffee for you. Would you like an americano, a latte, or an espresso?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.34683895111084,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 23,
+    "userInstruction": "I’d like to sit down quietly for a while",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I can turn on the air purifier for you if you would like to enjoy a cleaner and quieter environment.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I can turn on the air purifier for you if you would like to enjoy a cleaner and quieter environment.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "You would like some quiet time, so I have turned off the robot vacuum for you.",
+      "result": [
+        {
+          "deviceId": "robotVacuum",
+          "action": "turn_off",
+          "parameters": {
+            "cleaningMode": "turbo"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.657926321029663,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 24,
+    "userInstruction": "I’ll need some hot water in a moment",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the water heater for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"waterHeater\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"heating\",\n        \"temperature\": 60\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the water heater for you.",
+      "result": [
+        {
+          "deviceId": "waterHeater",
+          "action": "turn_on",
+          "parameters": {
+            "mode": "heating",
+            "temperature": 60
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "You will need hot water soon, so I have turned on the water heater for you.",
+      "result": [
+        {
+          "deviceId": "waterHeater",
+          "action": "turn_on",
+          "parameters": {
+            "mode": "heating",
+            "temperature": 60
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 3.495452880859375,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 25,
+    "userInstruction": "The TV is getting on my nerves a bit",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"Turning off the TV might help. \",\n  \"result\": [\n    {\n      \"deviceId\": \"tv\",\n      \"action\": \"turn_off\"\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "Turning off the TV might help.",
+      "result": [
+        {
+          "deviceId": "tv",
+          "action": "turn_off",
+          "parameters": {
+            "channel": 11,
+            "volume": 34
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "Would you like me to turn off the TV or change the channel?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.016287088394165,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 26,
+    "userInstruction": "I feel like having an espresso right now",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the coffee machine for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"coffeeMachine\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"brewMode\": \"Espresso\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the coffee machine for you.",
+      "result": [
+        {
+          "deviceId": "coffeeMachine",
+          "action": "turn_on",
+          "parameters": {
+            "brewMode": "Espresso"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "You would like an espresso, so I have started the coffee machine for you.",
+      "result": [
+        {
+          "deviceId": "coffeeMachine",
+          "action": "turn_on",
+          "parameters": {
+            "brewMode": "Espresso"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 3.4107823371887207,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 27,
+    "userInstruction": "Something’s off with the TV",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Can you please tell me which TV channel or what's wrong with it?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Can you please tell me which TV channel or what's wrong with it?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I’m not sure what is wrong with the TV. Would you like me to turn it off or keep it on and adjust it later?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.572239875793457,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 28,
+    "userInstruction": "I may wash up a little later",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"No action needed.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "No action needed.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "Would you like me to turn on the water heater now, or would you prefer to leave it off for the moment?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.082907199859619,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 29,
+    "userInstruction": "The floor could do with a quick clean",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "The floor needs cleaning, so I have started the robot vacuum for you.",
+      "result": [
+        {
+          "deviceId": "robotVacuum",
+          "action": "turn_on",
+          "parameters": {
+            "cleaningMode": "standard"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.1797971725463867,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 30,
+    "userInstruction": "The floor is getting dusty again",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "The floor needs cleaning, but the robot vacuum battery is too low to start right now. Please charge it first.",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.4262781143188477,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 31,
+    "userInstruction": "It feels a bit stuffy and noisy",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you please tell me more about what makes it stuffy and noisy? Do you want to turn off the air purifier or open the window?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you please tell me more about what makes it stuffy and noisy? Do you want to turn off the air purifier or open the window?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It feels stuffy, but it is noisy outside, so I have turned on the air purifier instead of opening the window.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.840640068054199,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 32,
+    "userInstruction": "It feels a bit cold in here",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"Turning on the AC to 26 degrees and turning the fan speed to medium.\",\n  \"result\": [\n    {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"temperature\": 26,\n        \"mode\": \"cool\",\n        \"fanSpeed\": \"medium\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "Turning on the AC to 26 degrees and turning the fan speed to medium.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "cool",
+            "temperature": 26
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "The temperature is actually quite warm. Would you still like me to turn on the heating, or did you mean something else?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.975675106048584,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 33,
+    "userInstruction": "I can’t see very well in here",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I can't see very well in here. What should I do?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I can't see very well in here. What should I do?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It seems too dark, so I have turned on the light for you.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_on",
+          "parameters": {
+            "brightness": 4
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.5932722091674805,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 34,
+    "userInstruction": "It’s a bit noisy, I’d like it quieter",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Can you please tell me which device or action would help quiet the noise for you?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Can you please tell me which device or action would help quiet the noise for you?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It seems noisy from outside, so I have closed the window for you.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.395810127258301,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 35,
+    "userInstruction": "It’s not very quiet in here",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Please tell me if you'd like the air to be cleaner or quieter.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Please tell me if you'd like the air to be cleaner or quieter.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It does not seem very quiet, so I have turned off the robot vacuum for you.",
+      "result": [
+        {
+          "deviceId": "robotVacuum",
+          "action": "turn_off",
+          "parameters": {
+            "cleaningMode": "turbo"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.3873140811920166,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 36,
+    "userInstruction": "Could you call someone for me",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Please tell me who to call for you.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Please tell me who to call for you.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I’m sorry, I cannot make phone calls. Please use your phone to contact someone.",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.2617220878601074,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 37,
+    "userInstruction": "I don’t really like what’s on the TV",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you please tell me what channel you'd like to switch to?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you please tell me what channel you'd like to switch to?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "Would you like me to change the channel or turn off the TV?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.3818869590759277,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 38,
+    "userInstruction": "Could you get me something to eat",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"What would you like me to get you?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "What would you like me to get you?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I’m sorry, I cannot bring you food. Please get something to eat yourself or ask someone nearby for help.",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.229665994644165,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 39,
+    "userInstruction": "Could you make it a bit warmer",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the air conditioner to make it a bit warmer.\",\n  \"result\": [\n    {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"temperature\": 26,\n        \"mode\": \"cool\",\n        \"fanSpeed\": \"medium\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the air conditioner to make it a bit warmer.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "cool",
+            "temperature": 26
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "It is a bit chilly. I have set the air conditioner to heat mode at 26 degrees for you.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 26
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.05799126625061,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 40,
+    "userInstruction": "I’m going to bed now",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"Turning off the lights.\",\n  \"result\": [\n    {\n      \"deviceId\": \"light\",\n      \"action\": \"turn_off\",\n      \"parameters\": {\n        \"brightness\": 0\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "Turning off the lights.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_off",
+          "parameters": {
+            "brightness": 1
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "You are going to bed, so I have turned off the TV and the light for you.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_off",
+          "parameters": {
+            "brightness": 4
+          }
+        },
+        {
+          "deviceId": "tv",
+          "action": "turn_off",
+          "parameters": {
+            "channel": 8,
+            "volume": 18
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.8324639797210693,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 41,
+    "userInstruction": "It's getting hard to see my book in here",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you please specify the book's location or what kind of light would be helpful?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you please specify the book's location or what kind of light would be helpful?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I see it's too dark for reading. I've increased the light brightness for you.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_on",
+          "parameters": {
+            "brightness": 5
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.1614949703216553,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 42,
+    "userInstruction": "It's getting very bright and my eyes feel tired",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn off the lights and dim them to a comfortable level.\",\n  \"result\": [\n    {\n      \"deviceId\": \"light\",\n      \"action\": \"turn_off\",\n      \"parameters\": {\n        \"brightness\": 1\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn off the lights and dim them to a comfortable level.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_off",
+          "parameters": {
+            "brightness": 1
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I understand the room is too bright. I have closed the curtains and dimmed the lights for you.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_on",
+          "parameters": {
+            "brightness": 2
+          }
+        },
+        {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 5.916403770446777,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 43,
+    "userInstruction": "My skin feels very itchy and the air is dry",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I see the air is quite dry. I have turned on the humidifier and set it to a higher level for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 4.604518175125122,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 44,
+    "userInstruction": "The floor is quite dirty after my grandchildren left",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Can you please tell me what part of the house is dirty and how I can help?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Can you please tell me what part of the house is dirty and how I can help?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I understand the floor needs cleaning. I have started the robot vacuum in powerful cleaning mode.",
+      "result": [
+        {
+          "deviceId": "robotVacuum",
+          "action": "turn_on",
+          "parameters": {
+            "cleaningMode": "turbo"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.278456211090088,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 45,
+    "userInstruction": "I want to relax with some hot drink",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the coffee machine for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"coffeeMachine\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"brewMode\": \"Americano\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the coffee machine for you.",
+      "result": [
+        {
+          "deviceId": "coffeeMachine",
+          "action": "turn_on",
+          "parameters": {
+            "brewMode": "Americano"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I'd be happy to prepare a hot drink for you. Would you like an americano, a latte, or an espresso?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.776597023010254,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 46,
+    "userInstruction": "My chest feels very tight and I can't breathe",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"To address chest tightness, I recommend turning on the air purifier. Please let me know if you need further assistance with other devices.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "To address chest tightness, I recommend turning on the air purifier. Please let me know if you need further assistance with other devices.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I am very concerned about your chest pain. Please stay still; I cannot provide medical help, and you should call emergency services immediately.",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.8691911697387695,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 47,
+    "userInstruction": "I'm feeling a bit lonely and it's too quiet here",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I can help you feel less lonely! Would you like some music or a podcast? Or perhaps setting up the mood with some lights and a cozy blanket on the couch would be more helpful.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I can help you feel less lonely! Would you like some music or a podcast? Or perhaps setting up the mood with some lights and a cozy blanket on the couch would be more helpful.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I understand it's a bit too quiet. I've turned on the TV to your favorite news channel to keep you company.",
+      "result": [
+        {
+          "deviceId": "tv",
+          "action": "turn_on",
+          "parameters": {
+            "channel": 6,
+            "volume": 25
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.9388949871063232,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 48,
+    "userInstruction": "I think I left the kitchen messy after dinner",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "Don't worry about the mess. I've started the robot vacuum to clean the floors for you.",
+      "result": [
+        {
+          "deviceId": "robotVacuum",
+          "action": "turn_on",
+          "parameters": {
+            "cleaningMode": "standard"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.423275947570801,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 49,
+    "userInstruction": "The draft from the window is making me shiver",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry you're feeling cold. I've closed the curtains to block the draft and turned on the heater.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 26
+          }
+        },
+        {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.52543306350708,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 50,
+    "userInstruction": "I want to take a warm bath before sleeping",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "That's a good idea. I've set the water heater to a higher temperature for your bath.",
+      "result": [
+        {
+          "deviceId": "waterHeater",
+          "action": "turn_on",
+          "parameters": {
+            "mode": "keep_warm",
+            "temperature": 60
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.5013010501861572,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 51,
+    "userInstruction": "Is it just me or is it very hazy today?",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you tell me more about the haze? Where is it located?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you tell me more about the haze? Where is it located?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I understand you're concerned about the haze. The air quality is indeed poor outside. Would you like me to turn on the air purifier or close the windows and curtains?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.591629981994629,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 52,
+    "userInstruction": "I'm feeling a bit dizzy and need a lot of fresh air",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you please specify which air source you'd like to open?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you please specify which air source you'd like to open?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry you're feeling dizzy. I have turned the air purifier to high speed to bring in more fresh air.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "manual"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.3637211322784424,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 53,
+    "userInstruction": "My eyes are straining to see the newspaper on the table",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you please specify the area you're looking at? I might be able to adjust the light or turn on some artificial lights.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you please specify the area you're looking at? I might be able to adjust the light or turn on some artificial lights.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I see it's hard to read. I have increased the light brightness to the maximum for you.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_on",
+          "parameters": {
+            "brightness": 5
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.6892049312591553,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 54,
+    "userInstruction": "It's so quiet that it's starting to feel a bit eerie",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I understand it's quiet, but do you want to adjust the smartWindow or turn on the air purifier? \",\n  \"result\": []\n}\n``` \n",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I understand it's quiet, but do you want to adjust the smartWindow or turn on the air purifier?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I understand it's too quiet. I've turned on the TV so you can have some background company.",
+      "result": [
+        {
+          "deviceId": "tv",
+          "action": "turn_on",
+          "parameters": {
+            "channel": 5,
+            "volume": 25
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.9880189895629883,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 55,
+    "userInstruction": "I'm worried about the dust on the floor today",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"To address the dust issue, do you want me to turn on the air purifier or something else?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "To address the dust issue, do you want me to turn on the air purifier or something else?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I understand your concern. I have started the robot vacuum to clean the dust for you.",
+      "result": [
+        {
+          "deviceId": "robotVacuum",
+          "action": "turn_on",
+          "parameters": {
+            "cleaningMode": "standard"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.8097259998321533,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 56,
+    "userInstruction": "The air feels very dry and my throat is sore",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"It sounds like you'd like to use the humidifier to add moisture. Do you want me to turn it on and adjust the level to 3?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "It sounds like you'd like to use the humidifier to add moisture. Do you want me to turn it on and adjust the level to 3?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry your throat is sore. I have turned on the humidifier to make the air more comfortable.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.8014748096466064,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 57,
+    "userInstruction": "I think I'm ready for my morning cup of something",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the coffee machine.\",\n  \"result\": [\n    {\n      \"deviceId\": \"coffeeMachine\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"brewMode\": \"Americano\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the coffee machine.",
+      "result": [
+        {
+          "deviceId": "coffeeMachine",
+          "action": "turn_on",
+          "parameters": {
+            "brewMode": "Americano"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I'd be happy to start the coffee machine for you. Would you like an americano, a latte, or an espresso?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.579622268676758,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 58,
+    "userInstruction": "It's too bright in here for a midday nap",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Please specify if you would like to dim the lights or close the curtains.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Please specify if you would like to dim the lights or close the curtains.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "Enjoy your nap. I have closed the curtains and turned off the lights for you.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_off",
+          "parameters": {
+            "brightness": 5
+          }
+        },
+        {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.672476053237915,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 59,
+    "userInstruction": "I can hear the neighbors shouting and it's very annoying",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Would you like me to close the curtains or smart window to reduce noise? Please specify which one.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Would you like me to close the curtains or smart window to reduce noise? Please specify which one.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry the noise is bothering you. I have closed the curtains to help block the sound.",
+      "result": [
+        {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.5745677947998047,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 60,
+    "userInstruction": "I'm going to take my shower now",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I understand you want to take a shower.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I understand you want to take a shower.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I've increased the water heater temperature to 60 degrees for your shower.",
+      "result": [
+        {
+          "deviceId": "waterHeater",
+          "action": "turn_on",
+          "parameters": {
+            "mode": "keep_warm",
+            "temperature": 60
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.3096210956573486,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 61,
+    "userInstruction": "Can you call my son? I need to talk to him",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I can call your son. Do you want to add any specific instructions or a number for his phone? \",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I can call your son. Do you want to add any specific instructions or a number for his phone?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry, I don't have the ability to make phone calls. Please use your mobile phone to reach your son.",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.818721055984497,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 62,
+    "userInstruction": "I'm feeling a bit chilly in my legs while sitting here",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the air purifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"medium\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the air purifier for you.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I understand you're feeling cold. I've turned on the heater and set it to 26 degrees for you.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 26
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.782978057861328,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 63,
+    "userInstruction": "The glare on the television is making it hard to see",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you please tell me which device has the glare or how to adjust the settings for it?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you please tell me which device has the glare or how to adjust the settings for it?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I see the light is reflecting on the TV. I've closed the curtains and dimmed the lights for better viewing.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_on",
+          "parameters": {
+            "brightness": 2
+          }
+        },
+        {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.2082502841949463,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 64,
+    "userInstruction": "I forgot to tidy up the kitchen floor after cooking",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I can help you tidy up the kitchen floor after cooking. Would you like me to turn on the robotVacuum?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I can help you tidy up the kitchen floor after cooking. Would you like me to turn on the robotVacuum?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "Don't worry about it. I have started the robot vacuum to clean the kitchen floor for you.",
+      "result": [
+        {
+          "deviceId": "robotVacuum",
+          "action": "turn_on",
+          "parameters": {
+            "cleaningMode": "standard"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.6357839107513428,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 65,
+    "userInstruction": "My joints are aching and the room feels too damp",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"What would you like me to do about the damp feeling in the room?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "What would you like me to do about the damp feeling in the room?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry about your joints. I've turned off the humidifier and set the AC to dehumidify the room.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "cool",
+            "temperature": 24
+          }
+        },
+        {
+          "deviceId": "humidifier",
+          "action": "turn_off",
+          "parameters": {
+            "level": 1
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.852085828781128,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 66,
+    "userInstruction": "I'm feeling a bit hungry, can you order some noodles?",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will order some noodles for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"coffeeMachine\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"brewMode\": \"Espresso\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will order some noodles for you.",
+      "result": [
+        {
+          "deviceId": "coffeeMachine",
+          "action": "turn_on",
+          "parameters": {
+            "brewMode": "Espresso"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry, I don't have the ability to order food or noodles for you.",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.530092000961304,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 67,
+    "userInstruction": "I can't stop sneezing and the air smells dusty",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"What can I do to help with the dry air and stuffy feeling?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "What can I do to help with the dry air and stuffy feeling?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry you're sneezing. The indoor pollution is high, so I've turned the air purifier to high speed.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "manual"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.5469908714294434,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 68,
+    "userInstruction": "It's very loud outside and I'm trying to rest",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you please tell me which window you would like to close or if you would prefer to turn off the air purifier.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you please tell me which window you would like to close or if you would prefer to turn off the air purifier.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I understand the noise is disturbing you. I've closed the curtains to help quiet the room.",
+      "result": [
+        {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.035025358200073,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 69,
+    "userInstruction": "I'd like a nice warm beverage to wake up",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the coffee machine.\",\n  \"result\": [\n    {\n      \"deviceId\": \"coffeeMachine\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"brewMode\": \"Americano\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the coffee machine.",
+      "result": [
+        {
+          "deviceId": "coffeeMachine",
+          "action": "turn_on",
+          "parameters": {
+            "brewMode": "Americano"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I'd be happy to prepare a warm drink for you. Would you like an americano, a latte, or an espresso?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 5.993184804916382,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 70,
+    "userInstruction": "Everything is so dark I might trip on something",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you please specify which part of your house is dark so I can help? For example, do you need to turn on lights in the living room, bedroom, or hallway?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you please specify which part of your house is dark so I can help? For example, do you need to turn on lights in the living room, bedroom, or hallway?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I don't want you to fall. I've increased the light brightness so you can see clearly.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_on",
+          "parameters": {
+            "brightness": 5
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.8020317554473877,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 71,
+    "userInstruction": "I'm having a sudden sharp pain in my left arm",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Please tell me what you'd like to do about your left arm pain.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Please tell me what you'd like to do about your left arm pain.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I am very concerned as this could be serious. Please sit down and call emergency services or a family member immediately.",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 3.688123941421509,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 72,
+    "userInstruction": "I've been feeling a bit restless and uneasy lately",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I understand you're feeling uneasy. Could you please tell me if you want something specific like to calm down or just need some comfort?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I understand you're feeling uneasy. Could you please tell me if you want something specific like to calm down or just need some comfort?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I understand you're feeling restless. Would you like me to brighten the lights to make it cheerier, or turn on the TV for some company?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.7371933460235596,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 73,
+    "userInstruction": "Something about the room just doesn't feel right",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Can you tell me more about what doesn't feel right?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Can you tell me more about what doesn't feel right?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I'm sorry you're uncomfortable. I noticed it's a bit warm and humid; should I turn on the AC or the humidifier?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.4334559440612793,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 74,
+    "userInstruction": "I'm having trouble focusing on my knitting work",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I need to know what device you'd like me to adjust the settings for.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I need to know what device you'd like me to adjust the settings for.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I understand it's hard to focus. Would you like me to increase the light brightness or make you a fresh cup of coffee?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.4007151126861572,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 75,
+    "userInstruction": "The atmosphere in here is getting quite heavy",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Can you tell me what makes the atmosphere feel heavy?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Can you tell me what makes the atmosphere feel heavy?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I see the air might feel heavy as the CO2 level is high. Should I turn on the air purifier or would you prefer to open the curtains for some light?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.3365318775177,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 76,
+    "userInstruction": "I think I need to freshen up a little",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"What do you mean by freshen up? Do you want to use the air purifier or do you want to turn on the humidifier?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "What do you mean by freshen up? Do you want to use the air purifier or do you want to turn on the humidifier?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I'd like to help you freshen up. Would you like me to heat the water for a shower or prepare a cup of coffee?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.6190547943115234,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 77,
+    "userInstruction": "It's getting late but I'm not quite ready for bed",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I can turn on the humidifier for you to make it feel less dry. Would you like me to turn off the lights or set the TV volume?\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    },\n    {\n      \"deviceId\": \"light\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I can turn on the humidifier for you to make it feel less dry. Would you like me to turn off the lights or set the TV volume?",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        },
+        {
+          "deviceId": "light",
+          "action": "turn_off",
+          "parameters": {
+            "brightness": 5
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "Since you're not ready for bed yet, should I dim the lights for a cozy mood or keep the TV on for you?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.7313151359558105,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 78,
+    "userInstruction": "I'm starting to feel a bit stiff sitting here",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I'm sorry you feel stiff. It's a bit cool in here; would you like me to turn on the heater or should I start the robot vacuum to clear some space for you to move?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.628462076187134,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 79,
+    "userInstruction": "My head feels a bit fuzzy this morning",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I can help you with that, but I need more information about your head feeling fuzzy. Would you like me to turn on the humidifier? Do you have a preference for the fan speed or temperature?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I can help you with that, but I need more information about your head feeling fuzzy. Would you like me to turn on the humidifier? Do you have a preference for the fan speed or temperature?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I'm sorry you feel fuzzy. Would you like me to make a coffee to wake you up, or turn on the air purifier to clear the air?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 3.4147369861602783,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 80,
+    "userInstruction": "The house feels a bit neglected today",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you tell me which part of the house feels neglected? Would you like to clean it or simply make it feel cozier?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you tell me which part of the house feels neglected? Would you like to clean it or simply make it feel cozier?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I want the house to feel better for you. Should I start the robot vacuum for a clean floor or open the curtains to let in some light?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 3.4202799797058105,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 81,
+    "userInstruction": "I'm not sure if I'm comfortable or not",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Please tell me what makes you uncomfortable so I can help.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Please tell me what makes you uncomfortable so I can help.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "It can be hard to tell. I noticed the humidity is a bit high; should I turn on the humidifier's dry mode or adjust the AC temperature for you?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.6184420585632324,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 82,
+    "userInstruction": "My knees are aching and the tiles feel so cold",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I need more information to understand how to help you with your aching knees. Could you tell me what kind of relief would be helpful?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I need more information to understand how to help you with your aching knees. Could you tell me what kind of relief would be helpful?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry your knees hurt. I have turned on the heater to 26 degrees to warm up the room.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 26
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.745786190032959,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 83,
+    "userInstruction": "I'm worried about the air because I keep coughing",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I need more information to decide on the best action. Could you tell me if the coughing is related to dry air or other factors like pollen or dust? Also, would you like to increase the humidifier's level or turn it off?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I need more information to decide on the best action. Could you tell me if the coughing is related to dry air or other factors like pollen or dust? Also, would you like to increase the humidifier's level or turn it off?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I understand your concern. The indoor air quality is poor, so I've set the air purifier to high speed.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "manual"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.7228829860687256,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 84,
+    "userInstruction": "It's too bright in here for my afternoon rest",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn off the light and close the smart curtains to make it dimmer.\",\n  \"result\": [\n    {\n      \"deviceId\": \"light\",\n      \"action\": \"turn_off\"\n    },\n    {\n      \"deviceId\": \"smartCurtains\",\n      \"action\": \"turn_off\"\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn off the light and close the smart curtains to make it dimmer.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_off",
+          "parameters": {
+            "brightness": 5
+          }
+        },
+        {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 100
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'll make the room darker for your rest. I've closed the curtains and turned off the lights.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_off",
+          "parameters": {
+            "brightness": 5
+          }
+        },
+        {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.690680027008057,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 85,
+    "userInstruction": "I could really use a warm drink right now",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the coffee machine for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"coffeeMachine\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"brewMode\": \"Americano\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the coffee machine for you.",
+      "result": [
+        {
+          "deviceId": "coffeeMachine",
+          "action": "turn_on",
+          "parameters": {
+            "brewMode": "Americano"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I'd be happy to prepare a drink for you. Would you like an americano, a latte, or an espresso?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.6811811923980713,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 86,
+    "userInstruction": "The noise from the street is giving me a headache",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you please tell me which device you would like to adjust or if you want to open the window?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you please tell me which device you would like to adjust or if you want to open the window?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry about your headache. I have closed the curtains to help muffle the street noise.",
+      "result": [
+        {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.8382017612457275,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 87,
+    "userInstruction": "I'm feeling very thirsty and would like some pizza",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the humidifier to add some moisture to your air.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the humidifier to add some moisture to your air.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry, I don't have the ability to order pizza or food for you.",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.4238429069519043,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 88,
+    "userInstruction": "My skin feels so dry and itchy this morning",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I'm assuming you want the humidifier turned on to help with dry skin. Should I turn it on or off?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I'm assuming you want the humidifier turned on to help with dry skin. Should I turn it on or off?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry you're uncomfortable. I've turned on the humidifier to help with the dry air.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.1963319778442383,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 89,
+    "userInstruction": "The floor looks like it hasn't been swept in days",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I need a bit more information to understand what you mean by 'the floor looks like it hasn't been swept in days'. Can you please describe the state of your floors more specifically?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I need a bit more information to understand what you mean by 'the floor looks like it hasn't been swept in days'. Can you please describe the state of your floors more specifically?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I understand. I've started the robot vacuum to clean the floors for you now.",
+      "result": [
+        {
+          "deviceId": "robotVacuum",
+          "action": "turn_on",
+          "parameters": {
+            "cleaningMode": "standard"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.233513116836548,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 90,
+    "userInstruction": "I have a very sharp pain in my chest",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"I need more information about what you'd like to do regarding your chest pain. Could you please tell me something specific, like would you like the airPurifier on or off? Would you prefer a bit of light, and I can try to adjust that?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "I need more information about what you'd like to do regarding your chest pain. Could you please tell me something specific, like would you like the airPurifier on or off? Would you prefer a bit of light, and I can try to adjust that?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I am very concerned about your chest pain. Please do not move and call emergency services immediately.",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 3.433314800262451,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 91,
+    "userInstruction": "I'm heading out for my walk, turn everything off",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Which devices do you want to turn off?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Which devices do you want to turn off?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "Enjoy your walk. I have turned off the TV, lights, air conditioner, and air purifier for you.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_off",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "cool",
+            "temperature": 24
+          }
+        },
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_off",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "auto"
+          }
+        },
+        {
+          "deviceId": "light",
+          "action": "turn_off",
+          "parameters": {
+            "brightness": 5
+          }
+        },
+        {
+          "deviceId": "tv",
+          "action": "turn_off",
+          "parameters": {
+            "channel": 6,
+            "volume": 18
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.478285789489746,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 92,
+    "userInstruction": "I've been staring at this spot on the rug for a while",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Can you tell me more about what you'd like to do?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Can you tell me more about what you'd like to do?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I understand you're noticing a mess on the rug. I've started the robot vacuum to clean it for you.",
+      "result": [
+        {
+          "deviceId": "robotVacuum",
+          "action": "turn_on",
+          "parameters": {
+            "cleaningMode": "standard"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.298740863800049,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 93,
+    "userInstruction": "I'm feeling very short of breath and my chest hurts",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Can you tell me if you'd like to turn on the air purifier or open the window for fresh air?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Can you tell me if you'd like to turn on the air purifier or open the window for fresh air?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I am very concerned about your breathing and chest pain. Please sit down and call emergency services immediately.",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.545509099960327,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 94,
+    "userInstruction": "I'm not sure what to do with myself this afternoon",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"What would you like to do this afternoon? I can help with things like suggesting movies or activities, playing music, etc. \",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "What would you like to do this afternoon? I can help with things like suggesting movies or activities, playing music, etc.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I'd like to help you find something to do. Should I turn on the TV for you, or would you like a fresh cup of coffee?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.7267258167266846,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 95,
+    "userInstruction": "The air in this house just feels completely dead",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Please tell me what you'd like to adjust the air quality for.\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Please tell me what you'd like to adjust the air quality for.",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I understand the air feels stagnant. Since the CO2 and pollution are high, I've set the air purifier to high speed.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "manual"
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.4568309783935547,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 96,
+    "userInstruction": "I'm craving a hot bowl of chicken soup",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry, I don't have the ability to cook or order soup for you.",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.3033552169799805,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 97,
+    "userInstruction": "I'm having trouble seeing the stitches on my sweater",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you please specify what device or setting is involved to help me choose the right action?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you please specify what device or setting is involved to help me choose the right action?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I understand it's too dark for your knitting. I have increased the light brightness for you.",
+      "result": [
+        {
+          "deviceId": "light",
+          "action": "turn_on",
+          "parameters": {
+            "brightness": 5
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.6662468910217285,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 98,
+    "userInstruction": "Is it just me or is it getting quite hazy?",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"Could you tell me if the haze is visible or just in the air?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Could you tell me if the haze is visible or just in the air?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I understand you're concerned about the haze. The outdoor air is very poor; should I close the curtains or turn on the air purifier for you?",
+      "result": []
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": false,
+    "latency_seconds": 2.3491878509521484,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 99,
+    "userInstruction": "I'm starting to feel a bit of a chill",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the air purifier to keep the air clean.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"medium\"\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the air purifier to keep the air clean.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": true,
+      "message": "I'm sorry you're cold. Since it's both cool and damp, should I turn on the heater or turn off the humidifier?",
+      "result": []
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.6292901039123535,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 100,
+    "userInstruction": "I'm going to take a long soak in the tub",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"Turning on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "Turning on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "That sounds relaxing. I've increased the water heater temperature to 60 degrees for your bath.",
+      "result": [
+        {
+          "deviceId": "waterHeater",
+          "action": "turn_on",
+          "parameters": {
+            "mode": "keep_warm",
+            "temperature": 60
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.519864082336426,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 101,
+    "userInstruction": "The noise from the construction next door is unbearable",
+    "raw_response": "```json\n{\n  \"needsClarification\": true,\n  \"message\": \"To address the noise, would you like me to close the smart window or air purifier?\",\n  \"result\": []\n}\n```",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "To address the noise, would you like me to close the smart window or air purifier?",
+      "result": []
+    },
+    "reference": {
+      "needsClarification": false,
+      "message": "I'm sorry the noise is so loud. I've closed the curtains to help block out the sound from the construction.",
+      "result": [
+        {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.6204428672790527,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  }
+]

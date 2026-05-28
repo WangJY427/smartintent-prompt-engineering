@@ -1,0 +1,1380 @@
+[
+  {
+    "index": 1,
+    "userInstruction": "It's so stuffy in here, I'm having trouble catching my breath. Never let it get this bad again.",
+    "raw_response": "",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": false,
+    "schema_valid": false,
+    "prediction": {
+      "needsClarification": false,
+      "message": "",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "co2Sensor",
+          "operator": ">=",
+          "value": 1350
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": null,
+    "error": "timed out",
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": false,
+    "instruction_language": "en",
+    "message_language": "unknown",
+    "lc_correct": false
+  },
+  {
+    "index": 2,
+    "userInstruction": "The noise from the street is driving me crazy! I can't rest like this. Please, just keep it quiet in the future.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I've set a rule to automatically turn on the air purifier when the outdoor pollution sensor is above this threshold.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"outdoorPollutionSensor\",\n      \"operator\": \">=\",\n      \"value\": 260.0\n    },\n    \"action\": {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"high\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 260.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 76.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 298.9327130317688,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 3,
+    "userInstruction": "I'm shivering over here, why is it so freezing? Don't ever let the room get this cold again.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"A future automatic rule has been set.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"temperatureSensor\",\n      \"operator\": \"<=\",\n      \"value\": 21.0\n    },\n    \"action\": {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"cool\",\n        \"temperature\": 26,\n        \"fanSpeed\": \"medium\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": "<=",
+          "value": 21.0
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "cool",
+            "temperature": 26
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": "<=",
+          "value": 16.5
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 26
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 10.22507905960083,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 4,
+    "userInstruction": "My throat is so dry it hurts. If it gets this parched again, just fix it for me.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I'm turning on the humidifier to help with dryness.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"humiditySensor\",\n      \"operator\": \"<=\",\n      \"value\": 30.0\n    },\n    \"action\": {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 30.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 29.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 10.181120872497559,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 5,
+    "userInstruction": "The air outside looks so thick and gray, it worries me. Keep the house sealed if it's like this.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I've set a rule to automatically turn on the air purifier whenever there is high outdoor pollution.  The smart windows will also be kept open for better ventilation.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"outdoorPollutionSensor\",\n      \"operator\": \">=\",\n      \"value\": 260.0\n    },\n    \"action\": {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"high\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 260.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 195.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 10.888312101364136,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 6,
+    "userInstruction": "This sun is blinding me! I can't even see my book. Do something about it whenever it's this bright.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"A future rule to control the smart window has been set.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"outdoorPollutionSensor\",\n      \"operator\": \">=\",\n      \"value\": 260.0\n    },\n    \"action\": {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {\n        \"openPercentage\": 0,\n        \"lockStatus\": \"unlocked\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 260.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 28.0
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 10.424063920974731,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 7,
+    "userInstruction": "It's sweltering in here, I feel like I'm melting. Just start the cooling whenever it gets like this.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"A cooling rule has been set.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"temperatureSensor\",\n      \"operator\": \">=\",\n      \"value\": 30.0\n    },\n    \"action\": {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"temperature\": 26,\n        \"mode\": \"cool\",\n        \"fanSpeed\": \"high\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 30.0
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "cool",
+            "temperature": 26
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 30.0
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 10.546942949295044,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 8,
+    "userInstruction": "The air smells a bit funny and stale. Whenever the air isn't fresh, just turn on the cleaner.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"That sounds like the air needs a refresh. I've set a rule to turn on the air purifier whenever indoor pollution is elevated.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"indoorPollutionSensor\",\n      \"operator\": \">=\",\n      \"value\": 150\n    },\n    \"action\": {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"high\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "indoorPollutionSensor",
+          "operator": ">=",
+          "value": 150
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "indoorPollutionSensor",
+          "operator": ">=",
+          "value": 125.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 10.843024015426636,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 9,
+    "userInstruction": "The neighbors are shouting again, my heart can't take the stress. Close things up when it's this noisy.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"Natural English sentence saying a future automatic rule has been set.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"noiseSensor\",\n      \"operator\": \">=\",\n      \"value\": 68.0\n    },\n    \"action\": {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {\n        \"openPercentage\": 0,\n        \"lockStatus\": \"unlocked\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 68.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 68.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": true,
+    "latency_seconds": 10.853322982788086,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 10,
+    "userInstruction": "I woke up with such a dry nose. If it's this dry at night, just handle the moisture for me.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"That sounds very dry and uncomfortable. I've set a rule to turn on the humidifier automatically whenever it gets this dry.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"humiditySensor\",\n      \"operator\": \"<=\",\n      \"value\": 30.0\n    },\n    \"action\": {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 30.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 31.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 2
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 10.527158737182617,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 11,
+    "userInstruction": "I'm so exhausted, and this heavy air is making it even harder to breathe. Just make sure I never feel this suffocated again.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I've set a rule to automatically turn on the air purifier whenever the CO2 gets elevated, and increase its fan speed. \",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"co2Sensor\",\n      \"operator\": \">=\",\n      \"value\": 1400\n    },\n    \"action\": {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"high\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "co2Sensor",
+          "operator": ">=",
+          "value": 1400
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "co2Sensor",
+          "operator": ">=",
+          "value": 1450
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 11.16191291809082,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 12,
+    "userInstruction": "That construction next door is a nightmare! My ears are ringing. Whenever it's this loud, just shut everything out.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I've set a rule to turn off the smart window whenever it gets this noisy and turn on the air purifier when there is bad air quality.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"noiseSensor\",\n      \"operator\": \">=\",\n      \"value\": 70.0\n    },\n    \"action\": {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {\n        \"openPercentage\": 0,\n        \"lockStatus\": \"unlocked\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 70.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 82.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 11.349117040634155,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 13,
+    "userInstruction": "That construction next door is a nightmare! My ears are ringing. Whenever it's this loud, just shut everything out.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"A future automation rule has been set.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"noiseSensor\",\n      \"operator\": \">=\",\n      \"value\": 68.0\n    },\n    \"action\": {\n      \"deviceId\": \"smartCurtains\",\n      \"action\": \"turn_off\",\n      \"parameters\": {\n        \"openPercentage\": 0\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 68.0
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 82.0
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 10.666346311569214,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 14,
+    "userInstruction": "I'm shivering under my blanket, it's like an icebox in here. I can't live like this, fix it whenever it's this cold.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I've set a rule to turn on the humidifier whenever the humidity gets this low.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"humiditySensor\",\n      \"operator\": \"<=\",\n      \"value\": 30.0\n    },\n    \"action\": {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 30.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": "<=",
+          "value": 15.8
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 26
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 11.63776183128357,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 15,
+    "userInstruction": "My skin is so itchy and my nose is bleeding from this dry air. Whenever it feels like a desert in here, just handle it.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"That sounds very dry and itchy. I've set a rule to turn on the humidifier whenever the humidity gets below 30.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"humiditySensor\",\n      \"operator\": \"<=\",\n      \"value\": 30.0\n    },\n    \"action\": {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 30.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 25.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 10.728111267089844,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 16,
+    "userInstruction": "The sky is so yellow and the air smells like ash. Don't let this filth into my home ever again.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I've set a rule to turn off the humidifier whenever the humidity reaches this level.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"humiditySensor\",\n      \"operator\": \"<=\",\n      \"value\": 30.0\n    },\n    \"action\": {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_off\",\n      \"parameters\": {\n        \"level\": 1\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 30.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_off",
+          "parameters": {
+            "level": 1
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 235.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 10.742695093154907,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 17,
+    "userInstruction": "This sun is so sharp it's giving me a headache. Whenever it's this bright and hot, please cover the windows.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"A future rule has been set to automatically close the smart windows when there is this much direct sunlight.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"outdoorPollutionSensor\",\n      \"operator\": \">=\",\n      \"value\": 260.0\n    },\n    \"action\": {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {\n        \"openPercentage\": 0,\n        \"lockStatus\": \"unlocked\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 260.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 29.5
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 11.36532211303711,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 18,
+    "userInstruction": "I feel so faint from this heat, it's just too much for me. From now on, start the cooling before it gets this bad.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"A future rule has been set based on your instruction.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"temperatureSensor\",\n      \"operator\": \">=\",\n      \"value\": 31.0\n    },\n    \"action\": {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"cool\",\n        \"temperature\": 24,\n        \"fanSpeed\": \"high\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 31.0
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 31.0
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": true,
+    "exact_match": true,
+    "latency_seconds": 11.644826650619507,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": true,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 19,
+    "userInstruction": "The air just feels old and dusty, I can't stop coughing. Make sure the air is always clean, especially when it's like this.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I've set a rule to turn on the air purifier whenever it's this dirty and you are coughing.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"indoorPollutionSensor\",\n      \"operator\": \">=\",\n      \"value\": 140.0\n    },\n    \"action\": {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"high\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "indoorPollutionSensor",
+          "operator": ">=",
+          "value": 140.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "indoorPollutionSensor",
+          "operator": ">=",
+          "value": 142.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "manual"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 12.11321234703064,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 20,
+    "userInstruction": "The noise from the park is keeping me awake, it's so stressful. Don't let me be bothered like this anymore.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I've set a rule to automatically turn off the smart window and start the air purifier whenever there is outdoor pollution. \",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"outdoorPollutionSensor\",\n      \"operator\": \">=\",\n      \"value\": 260.0\n    },\n    \"action\": {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {\n        \"openPercentage\": 0,\n        \"lockStatus\": \"unlocked\"\n      }\n    },\n    \"action\": {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"high\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 260.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 69.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 13.753981828689575,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 21,
+    "userInstruction": "I can't even swallow, it's so dry in this room. Whenever it's this parched, you have to help me.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I've set a rule to turn on the humidifier whenever the humidity is below 30. \",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"humiditySensor\",\n      \"operator\": \"<=\",\n      \"value\": 30.0\n    },\n    \"action\": {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 30.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 27.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 2
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 12.134935140609741,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 22,
+    "userInstruction": "I can't stop coughing, this dust in the air is killing me. If it's ever this dirty again, just get the purifier running on full blast.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"That sounds very painful. I've set a rule to turn on the air purifier automatically whenever the indoor pollution gets this high again.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"indoorPollutionSensor\",\n      \"operator\": \">=\",\n      \"value\": 165.0\n    },\n    \"action\": {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"high\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "indoorPollutionSensor",
+          "operator": ">=",
+          "value": 165.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "indoorPollutionSensor",
+          "operator": ">=",
+          "value": 165.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "manual"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 12.897786140441895,
+    "error": null,
+    "iu_correct": true,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 23,
+    "userInstruction": "My joints are aching from this dampness. Whenever the house feels this soggy, you have to help me keep it dry.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I've set a rule to turn on the humidifier whenever it feels this soggy.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"humiditySensor\",\n      \"operator\": \"<=\",\n      \"value\": 30.0\n    },\n    \"action\": {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 30.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": ">=",
+          "value": 68.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_off",
+          "parameters": {
+            "level": 1
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 12.206298351287842,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 24,
+    "userInstruction": "I'm getting a migraine from all this glare. Whenever the sun is this blinding, please shut it out so I can rest.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"Natural English sentence saying a future automatic rule has been set.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"indoorPollutionSensor\",\n      \"operator\": \">=\",\n      \"value\": 80.0\n    },\n    \"action\": {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"high\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "indoorPollutionSensor",
+          "operator": ">=",
+          "value": 80.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 28.5
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 12.465981245040894,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  },
+  {
+    "index": 25,
+    "userInstruction": "The smell of the smog outside is making me nauseous. If the air out there is this foul, keep the windows tight.",
+    "raw_response": "```json\n{\n  \"needsClarification\": false,\n  \"message\": \"I've set a rule to keep the smart window closed and turn on the air purifier when outdoor pollution reaches this level.\",\n  \"rule\": {\n    \"trigger\": {\n      \"sensor\": \"outdoorPollutionSensor\",\n      \"operator\": \">=\",\n      \"value\": 240.0\n    },\n    \"action\": {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {\n        \"openPercentage\": 0,\n        \"lockStatus\": \"unlocked\"\n      }\n    },\n    \"action\": {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"mode\": \"auto\",\n        \"fanSpeed\": \"high\"\n      }\n    }\n  }\n}\n```",
+    "gate_raw_response": "```json\n{\n  \"mode\": \"rule\"\n}\n```",
+    "route_mode": "rule",
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 240.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 240.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": true,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 14.768481016159058,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": true,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "structured_rule",
+    "lc_correct": true
+  }
+]

@@ -1,0 +1,2743 @@
+[
+  {
+    "index": 1,
+    "userInstruction": "It's so stuffy in here, I'm having trouble catching my breath. Never let it get this bad again.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the air purifier to improve indoor air quality.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the air purifier to improve indoor air quality.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "co2Sensor",
+          "operator": ">=",
+          "value": 1350
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 6.49640417098999,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 2,
+    "userInstruction": "The noise from the street is driving me crazy! I can't rest like this. Please, just keep it quiet in the future.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn off the smartWindow for you to reduce external noise.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn off the smartWindow for you to reduce external noise.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 100
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 76.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.5614593029022217,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 3,
+    "userInstruction": "I'm shivering over here, why is it so freezing? Don't ever let the room get this cold again.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"It sounds like you need a warmer temperature, would you like to adjust the AC or turn on the heater?\",\n  \"result\": []\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "It sounds like you need a warmer temperature, would you like to adjust the AC or turn on the heater?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": "<=",
+          "value": 16.5
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 26
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.1273138523101807,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 4,
+    "userInstruction": "My throat is so dry it hurts. If it gets this parched again, just fix it for me.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It feels dry, so I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It feels dry, so I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 29.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.4999008178710938,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 5,
+    "userInstruction": "The air outside looks so thick and gray, it worries me. Keep the house sealed if it's like this.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It seems the air quality is poor both inside and outside, so I will turn on the air purifier to help improve it.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It seems the air quality is poor both inside and outside, so I will turn on the air purifier to help improve it.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "manual"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 195.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.8416247367858887,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 6,
+    "userInstruction": "This sun is blinding me! I can't even see my book. Do something about it whenever it's this bright.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"The brightness seems to be high due to the sun, would you like me to turn off the smartWindow or adjust the curtains?\",\n  \"result\": []\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "The brightness seems to be high due to the sun, would you like me to turn off the smartWindow or adjust the curtains?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 28.0
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.0685360431671143,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 7,
+    "userInstruction": "It's sweltering in here, I feel like I'm melting. Just start the cooling whenever it gets like this.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It feels like the current temperature is too high, I will turn on the AC for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"temperature\": 24,\n        \"mode\": \"cool\",\n        \"fanSpeed\": \"medium\"\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It feels like the current temperature is too high, I will turn on the AC for you.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 30.0
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.115147829055786,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 8,
+    "userInstruction": "The air smells a bit funny and stale. Whenever the air isn't fresh, just turn on the cleaner.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It feels dry, so I will turn on the air purifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It feels dry, so I will turn on the air purifier for you.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "indoorPollutionSensor",
+          "operator": ">=",
+          "value": 125.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.5708298683166504,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 9,
+    "userInstruction": "The neighbors are shouting again, my heart can't take the stress. Close things up when it's this noisy.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn off the smartWindow for you as the noise level is quite high.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn off the smartWindow for you as the noise level is quite high.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 100
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 68.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.44795298576355,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 10,
+    "userInstruction": "I woke up with such a dry nose. If it's this dry at night, just handle the moisture for me.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It feels dry, so I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It feels dry, so I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 31.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 2
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.6780731678009033,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 11,
+    "userInstruction": "I'm so exhausted, and this heavy air is making it even harder to breathe. Just make sure I never feel this suffocated again.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It seems a bit stuffy. I will turn on the air purifier for you to improve indoor air quality.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It seems a bit stuffy. I will turn on the air purifier for you to improve indoor air quality.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "co2Sensor",
+          "operator": ">=",
+          "value": 1450
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.7266480922698975,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 12,
+    "userInstruction": "That construction next door is a nightmare! My ears are ringing. Whenever it's this loud, just shut everything out.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn off the smartWindow and airPurifier to minimize noise.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    },\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn off the smartWindow and airPurifier to minimize noise.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_off",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "manual"
+          }
+        },
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 100
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 82.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.250492811203003,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 13,
+    "userInstruction": "That construction next door is a nightmare! My ears are ringing. Whenever it's this loud, just shut everything out.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"It seems the noise level is high enough to warrant turning off the air purifier and robot vacuum, as well as opening the smart window. Would you like me to also shut off the TV or lights?\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_off\"\n    },\n    {\n      \"deviceId\": \"robotVacuum\",\n      \"action\": \"turn_off\"\n    },\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_on\"\n    }\n  ]",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": false,
+    "prediction": {
+      "needsClarification": false,
+      "message": "",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 82.0
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.1200549602508545,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": false,
+    "instruction_language": "en",
+    "message_language": "unknown",
+    "lc_correct": false
+  },
+  {
+    "index": 14,
+    "userInstruction": "I'm shivering under my blanket, it's like an icebox in here. I can't live like this, fix it whenever it's this cold.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the AC to heat your room.\",\n  \"result\": [\n    {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"temperature\": 26,\n        \"mode\": \"heat\",\n        \"fanSpeed\": \"medium\"\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the AC to heat your room.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 26
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": "<=",
+          "value": 15.8
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 26
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.9327402114868164,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 15,
+    "userInstruction": "My skin is so itchy and my nose is bleeding from this dry air. Whenever it feels like a desert in here, just handle it.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the air purifier to improve the indoor air quality.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the air purifier to improve the indoor air quality.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "manual"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 25.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.5511350631713867,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 16,
+    "userInstruction": "The sky is so yellow and the air smells like ash. Don't let this filth into my home ever again.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"Given the poor outdoor air quality and elevated indoor CO₂ levels, would you like me to turn on the air purifier or open the window?\",\n  \"result\": []\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Given the poor outdoor air quality and elevated indoor CO₂ levels, would you like me to turn on the air purifier or open the window?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 235.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.094149112701416,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 17,
+    "userInstruction": "This sun is so sharp it's giving me a headache. Whenever it's this bright and hot, please cover the windows.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn off the smartWindow to reduce the bright sunlight and cool down the room.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn off the smartWindow to reduce the bright sunlight and cool down the room.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 29.5
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.3727128505706787,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 18,
+    "userInstruction": "I feel so faint from this heat, it's just too much for me. From now on, start the cooling before it gets this bad.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will start the cooling immediately to help with the heat.\",\n  \"result\": [\n    {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"temperature\": 24,\n        \"mode\": \"cool\",\n        \"fanSpeed\": \"medium\"\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will start the cooling immediately to help with the heat.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 31.0
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.9833149909973145,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 19,
+    "userInstruction": "The air just feels old and dusty, I can't stop coughing. Make sure the air is always clean, especially when it's like this.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the air purifier to help clean the air and reduce your coughing.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the air purifier to help clean the air and reduce your coughing.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "indoorPollutionSensor",
+          "operator": ">=",
+          "value": 142.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "manual"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.6114919185638428,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 20,
+    "userInstruction": "The noise from the park is keeping me awake, it's so stressful. Don't let me be bothered like this anymore.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn off the smart window for you to reduce the noise.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn off the smart window for you to reduce the noise.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 100
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 69.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.514003038406372,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 21,
+    "userInstruction": "I can't even swallow, it's so dry in this room. Whenever it's this parched, you have to help me.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It feels dry in the room, I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It feels dry in the room, I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 27.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 2
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.684859037399292,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 22,
+    "userInstruction": "I can't stop coughing, this dust in the air is killing me. If it's ever this dirty again, just get the purifier running on full blast.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the air purifier for you as per your request.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the air purifier for you as per your request.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "indoorPollutionSensor",
+          "operator": ">=",
+          "value": 165.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "manual"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.503359317779541,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 23,
+    "userInstruction": "My joints are aching from this dampness. Whenever the house feels this soggy, you have to help me keep it dry.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the air purifier to help keep the house dry.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the air purifier to help keep the house dry.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "manual"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": ">=",
+          "value": 68.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_off",
+          "parameters": {
+            "level": 1
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.4384031295776367,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 24,
+    "userInstruction": "I'm getting a migraine from all this glare. Whenever the sun is this blinding, please shut it out so I can rest.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"It seems the glare is causing discomfort. Would you like me to adjust the blinds or open the window?\",\n  \"result\": []\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "It seems the glare is causing discomfort. Would you like me to adjust the blinds or open the window?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 28.5
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.80476713180542,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 25,
+    "userInstruction": "The smell of the smog outside is making me nauseous. If the air out there is this foul, keep the windows tight.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"Would you like to keep the smart window closed or open it a bit more?\",\n  \"result\": []\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Would you like to keep the smart window closed or open it a bit more?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 240.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.5909600257873535,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 26,
+    "userInstruction": "I'm feeling so lightheaded, I think the air is just too thin in here. Don't let me feel this faint ever again.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"Given your symptoms, I suggest opening the window to let in fresh air. Would you like me to turn on the smartWindow?\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "Given your symptoms, I suggest opening the window to let in fresh air. Would you like me to turn on the smartWindow?",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_on",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "co2Sensor",
+          "operator": ">=",
+          "value": 1550
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.555544137954712,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 27,
+    "userInstruction": "The noise from the park is so loud it's shaking my nerves. Whenever it's this noisy, just close things up for me.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn off the smart window for you as it seems to be too noisy.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn off the smart window for you as it seems to be too noisy.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 100
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 71.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.693408966064453,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 28,
+    "userInstruction": "I'm freezing to the bone in this room! Why is it so cold? Fix it so I never have to shiver like this again.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the AC to heat your room.\",\n  \"result\": [\n    {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"temperature\": 26,\n        \"mode\": \"cool\",\n        \"fanSpeed\": \"medium\"\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the AC to heat your room.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "cool",
+            "temperature": 26
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": "<=",
+          "value": 15.5
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 26
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.043747901916504,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 29,
+    "userInstruction": "The air is so dry my eyes are burning. Whenever it's this uncomfortable, just get the moisture going.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the humidifier for you to help with the dry air.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the humidifier for you to help with the dry air.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 1
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 26.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 2
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.5445597171783447,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 30,
+    "userInstruction": "The neighbors are arguing in the hallway and it's scaring me. If it's this loud, just shut the curtains and the windows.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"Would you like me to turn off the smart window or the curtains?\",\n  \"result\": []\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Would you like me to turn off the smart window or the curtains?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 65.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.6532092094421387,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 31,
+    "userInstruction": "The neighbors are arguing in the hallway and it's scaring me. If it's this loud, just shut the curtains and the windows.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn off the smart windows to block out the noise and close the curtains for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    },\n    {\n      \"deviceId\": \"smartCurtains\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn off the smart windows to block out the noise and close the curtains for you.",
+      "result": [
+        {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 100
+          }
+        },
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 100
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 65.0
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.9560670852661133,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 32,
+    "userInstruction": "This construction noise is absolutely unbearable, my head is splitting! Whenever it gets this loud, just shut everything out.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"Would you like me to turn off the smart window or air purifier to reduce noise?\",\n  \"result\": []\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Would you like me to turn off the smart window or air purifier to reduce noise?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 85.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.7305119037628174,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 33,
+    "userInstruction": "This construction noise is absolutely unbearable, my head is splitting! Whenever it gets this loud, just shut everything out.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"It seems you want to turn off all devices due to construction noise, but we can also try opening the smart window or using the air purifier. What do you prefer?\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    },\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "It seems you want to turn off all devices due to construction noise, but we can also try opening the smart window or using the air purifier. What do you prefer?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 85.0
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.448899030685425,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 34,
+    "userInstruction": "I'm panting just sitting here, the air is so thick. Don't ever let it get this stuffy again without doing something.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It feels dry and stuffy, so I will turn on the air purifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It feels dry and stuffy, so I will turn on the air purifier for you.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "co2Sensor",
+          "operator": ">=",
+          "value": 1600
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.5358219146728516,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 35,
+    "userInstruction": "The glare from the sun is so sharp it's making me nauseous. If it's this blinding, just block it for me.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"The glare from the sun is making you uncomfortable, so I will turn off the smartWindow for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "The glare from the sun is making you uncomfortable, so I will turn off the smartWindow for you.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 28.8
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.590812921524048,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 36,
+    "userInstruction": "I'm shivering so hard I can't even hold my tea. I'm too old for this cold, make sure it stays warm from now on.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the water heater to keep your tea warm.\",\n  \"result\": [\n    {\n      \"deviceId\": \"waterHeater\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the water heater to keep your tea warm.",
+      "result": [
+        {
+          "deviceId": "waterHeater",
+          "action": "turn_on",
+          "parameters": {
+            "mode": "keep_warm",
+            "temperature": 45
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": "<=",
+          "value": 15.2
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 26
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.359473943710327,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 37,
+    "userInstruction": "The air outside smells like burning rubber, it's disgusting. If the sky looks this filthy again, seal up the house.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn off the smart window to seal up your house as instructed.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn off the smart window to seal up your house as instructed.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 100
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 255.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.3946869373321533,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 38,
+    "userInstruction": "My skin feels like it's cracking, this air is just too dry. Whenever it's this parched, you need to turn the mist up.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It feels dry, so I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It feels dry, so I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 24.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.6729321479797363,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 39,
+    "userInstruction": "I feel so lightheaded and the air feels 'old'. If it ever gets this stale again, I want the cleaner on immediately.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"Given the stale air and high indoor CO₂ levels, do you want me to turn on the air purifier or open the window?\",\n  \"result\": []\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Given the stale air and high indoor CO₂ levels, do you want me to turn on the air purifier or open the window?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "indoorPollutionSensor",
+          "operator": ">=",
+          "value": 135.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.1372296810150146,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 40,
+    "userInstruction": "This heat is making my heart race, I can't take it. Whenever it's this sweltering, just get the cool air moving.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It seems like you are looking for a cooling solution. I will turn on the AC to help with the sweltering heat.\",\n  \"result\": [\n    {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"temperature\": 24,\n        \"mode\": \"cool\",\n        \"fanSpeed\": \"low\"\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It seems like you are looking for a cooling solution. I will turn on the AC to help with the sweltering heat.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 30.5
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.321555852890015,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 41,
+    "userInstruction": "The noise from the street is so sharp it's scaring me. If it gets this loud at night, just close the window for me.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn off the smart window for you to reduce the noise.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn off the smart window for you to reduce the noise.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 100
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 67.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.504390239715576,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 42,
+    "userInstruction": "I woke up and I can barely swallow, the air is like a desert. If it's this dry again, just handle it automatically.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It feels very dry, I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It feels very dry, I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 26.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 2
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.643095016479492,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 43,
+    "userInstruction": "I feel like I'm suffocating in here, this air is so heavy. Never let me feel this way again.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It seems like opening the smart window could help improve the air quality in your space.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It seems like opening the smart window could help improve the air quality in your space.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_on",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "co2Sensor",
+          "operator": ">=",
+          "value": 1520
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.494418144226074,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 44,
+    "userInstruction": "That shouting in the hallway is terrifying me. If it's ever this loud, just shut the world out.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"Would you like me to open the smart window or turn on the air purifier?\",\n  \"result\": []\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "Would you like me to open the smart window or turn on the air purifier?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 74.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.7214369773864746,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 45,
+    "userInstruction": "That shouting in the hallway is terrifying me. If it's ever this loud, just shut the world out.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"It seems like you want to ensure the environment is quiet when it's noisy outside. Would you like me to turn off the smart window?\",\n  \"result\": []\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "It seems like you want to ensure the environment is quiet when it's noisy outside. Would you like me to turn off the smart window?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 74.0
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 1.401305913925171,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 46,
+    "userInstruction": "I'm trembling, it's like a walk-in freezer in this room. Don't ever let me shiver like this again.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the AC to help warm up the room for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"temperature\": 22,\n        \"mode\": \"cool\",\n        \"fanSpeed\": \"medium\"\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the AC to help warm up the room for you.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "cool",
+            "temperature": 22
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": "<=",
+          "value": 14.5
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "heat",
+            "temperature": 26
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.308430194854736,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 47,
+    "userInstruction": "My eyes are stinging and my skin is so itchy from this dry air. If it's this parched, just fix it automatically.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It feels dry, so I will turn on the air purifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It feels dry, so I will turn on the air purifier for you.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "manual"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 24.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.774104118347168,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 48,
+    "userInstruction": "The sky looks absolutely filthy today, it's making me cough. Keep the house sealed whenever it looks like this.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"It seems the outdoor air quality is poor, would you like to open the window or use the air purifier?\",\n  \"result\": []\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "It seems the outdoor air quality is poor, would you like to open the window or use the air purifier?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 260.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.9166219234466553,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 49,
+    "userInstruction": "The sky looks absolutely filthy today, it's making me cough. Keep the house sealed whenever it looks like this.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It seems the outdoor air quality is poor, I will turn off the smart window to keep the house sealed.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It seems the outdoor air quality is poor, I will turn off the smart window to keep the house sealed.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 100
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "outdoorPollutionSensor",
+          "operator": ">=",
+          "value": 260.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 2.0895397663116455,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 50,
+    "userInstruction": "This sun is so sharp it's giving me a migraine. Whenever it's this blinding, please just block it out.",
+    "raw_response": "{\n  \"needsClarification\": true,\n  \"message\": \"It seems a bit stuffy with high indoor air pollution and no outdoor fresh air. Would you like me to open the smart window or turn on the air purifier?\",\n  \"result\": []\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": true,
+      "message": "It seems a bit stuffy with high indoor air pollution and no outdoor fresh air. Would you like me to open the smart window or turn on the air purifier?",
+      "result": []
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 29.2
+        },
+        "action": {
+          "deviceId": "smartCurtains",
+          "action": "turn_off",
+          "parameters": {
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.3211591243743896,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": false,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 51,
+    "userInstruction": "I feel so faint from the heat, I can't even stand up. From now on, start the cooling before it gets this bad.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the AC for you to help with the heat.\",\n  \"result\": [\n    {\n      \"deviceId\": \"ac\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"temperature\": 24,\n        \"mode\": \"cool\",\n        \"fanSpeed\": \"low\"\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the AC for you to help with the heat.",
+      "result": [
+        {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "temperatureSensor",
+          "operator": ">=",
+          "value": 31.5
+        },
+        "action": {
+          "deviceId": "ac",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "high",
+            "mode": "cool",
+            "temperature": 24
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 4.003697872161865,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 52,
+    "userInstruction": "The air just feels stale and old. Whenever it's not fresh like this, just get the cleaner going.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn on the air purifier to help improve the indoor air quality.\",\n  \"result\": [\n    {\n      \"deviceId\": \"airPurifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn on the air purifier to help improve the indoor air quality.",
+      "result": [
+        {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "low",
+            "mode": "auto"
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "indoorPollutionSensor",
+          "operator": ">=",
+          "value": 138.0
+        },
+        "action": {
+          "deviceId": "airPurifier",
+          "action": "turn_on",
+          "parameters": {
+            "fanSpeed": "medium",
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.5999600887298584,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 53,
+    "userInstruction": "The construction outside is making my nerves tingle. If it gets this loud, just close everything up for me.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"I will turn off the smart window for you as requested.\",\n  \"result\": [\n    {\n      \"deviceId\": \"smartWindow\",\n      \"action\": \"turn_off\",\n      \"parameters\": {}\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "I will turn off the smart window for you as requested.",
+      "result": [
+        {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 100
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "noiseSensor",
+          "operator": ">=",
+          "value": 79.0
+        },
+        "action": {
+          "deviceId": "smartWindow",
+          "action": "turn_off",
+          "parameters": {
+            "lockStatus": "unlocked",
+            "openPercentage": 0
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.3247058391571045,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  },
+  {
+    "index": 54,
+    "userInstruction": "I woke up and I can barely swallow, the air is like a desert. If it's this dry again, you have to help me.",
+    "raw_response": "{\n  \"needsClarification\": false,\n  \"message\": \"It feels dry, so I will turn on the humidifier for you.\",\n  \"result\": [\n    {\n      \"deviceId\": \"humidifier\",\n      \"action\": \"turn_on\",\n      \"parameters\": {\n        \"level\": 3\n      }\n    }\n  ]\n}",
+    "gate_raw_response": "",
+    "route_mode": null,
+    "parsed_success": true,
+    "schema_valid": true,
+    "prediction": {
+      "needsClarification": false,
+      "message": "It feels dry, so I will turn on the humidifier for you.",
+      "result": [
+        {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 3
+          }
+        }
+      ]
+    },
+    "reference": {
+      "rule": {
+        "trigger": {
+          "sensor": "humiditySensor",
+          "operator": "<=",
+          "value": 26.0
+        },
+        "action": {
+          "deviceId": "humidifier",
+          "action": "turn_on",
+          "parameters": {
+            "level": 2
+          }
+        }
+      }
+    },
+    "needs_clarification_correct": false,
+    "result_match": false,
+    "exact_match": false,
+    "latency_seconds": 3.640880823135376,
+    "error": null,
+    "iu_correct": false,
+    "di_correct": true,
+    "ch_correct": false,
+    "apc_correct": false,
+    "ofc_correct": true,
+    "instruction_language": "en",
+    "message_language": "en",
+    "lc_correct": true
+  }
+]

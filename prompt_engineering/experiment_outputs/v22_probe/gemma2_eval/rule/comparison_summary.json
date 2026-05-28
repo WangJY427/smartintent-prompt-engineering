@@ -1,0 +1,53 @@
+{
+  "dataset": "/Users/lty/Desktop/smartintent-main_fixed/prompt_engineering/dataset/dataset_rule_en.jsonl",
+  "model": "gemma2:2b",
+  "ollama_url": "http://127.0.0.1:11434/api/generate",
+  "timeout_seconds": 120,
+  "limit": null,
+  "results": {
+    "improved_v22": {
+      "samples": 54,
+      "json_parse_success": 54,
+      "schema_valid": 54,
+      "needs_clarification_correct": 24,
+      "exact_match": 10,
+      "result_match": 10,
+      "message_nonempty": 30,
+      "latency_seconds_mean": 10.257,
+      "latency_seconds_median": 10.026,
+      "errors": 0,
+      "paper_metrics": {
+        "IU": {
+          "count": 19,
+          "rate": 0.3519
+        },
+        "DI": {
+          "count": 29,
+          "rate": 0.537
+        },
+        "CH": {
+          "count": 24,
+          "rate": 0.4444
+        },
+        "APC": {
+          "count": 10,
+          "rate": 0.1852
+        },
+        "OFC": {
+          "count": 54,
+          "rate": 1.0
+        },
+        "LC": {
+          "count": 54,
+          "rate": 1.0
+        }
+      },
+      "json_parse_success_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "needs_clarification_correct_rate": 0.4444,
+      "exact_match_rate": 0.1852,
+      "result_match_rate": 0.1852,
+      "message_nonempty_rate": 0.5556
+    }
+  }
+}

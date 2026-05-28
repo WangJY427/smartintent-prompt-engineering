@@ -15,6 +15,17 @@ DEVICE_PARAMETER_KEYS = {
     "waterHeater": ["mode", "temperature"],
 }
 
+SUPPORTED_SENSORS = {
+    "temperatureSensor",
+    "humiditySensor",
+    "indoorPollutionSensor",
+    "outdoorPollutionSensor",
+    "co2Sensor",
+    "noiseSensor",
+}
+
+VALID_RULE_OPERATORS = {">", "<", ">=", "<=", "==", "!="}
+
 DEVICE_DEFAULTS = {
     "tv": {"status": "off", "channel": 1, "volume": 10},
     "light": {"status": "off", "brightness": 1},
@@ -172,8 +183,17 @@ def inherit_device_parameters(device_id, parameters, current_state):
 
 
 def normalize_intent_result(payload, current_state):
+    if not isinstance(payload, dict):
+        # Keep malformed top-level payloads invalid without throwing.
+        return {
+            "needsClarification": False,
+            "message": "",
+            "result": [],
+        }
+
     if "rule" in payload:
-        action = payload["rule"].get("action", {})
+        rule = payload.get("rule", {})
+        action = rule.get("action", {})
         device_id = action.get("deviceId")
         if device_id in DEVICE_PARAMETER_KEYS:
             action["parameters"] = inherit_device_parameters(
@@ -181,8 +201,8 @@ def normalize_intent_result(payload, current_state):
                 action.get("parameters"),
                 current_state
             )
-        payload["rule"]["action"] = action
-        return payload
+        rule["action"] = action
+        return {"rule": rule}
 
     result_items = payload.get("result")
     if result_items is None:
@@ -190,6 +210,8 @@ def normalize_intent_result(payload, current_state):
 
     normalized_result = []
     for item in result_items or []:
+        if not isinstance(item, dict):
+            continue
         device_id = item.get("deviceId")
         action = item.get("action")
         if device_id not in DEVICE_PARAMETER_KEYS or action not in {"turn_on", "turn_off"}:
@@ -236,9 +258,35 @@ def canonicalize_result(result):
     ]
 
 
+def is_rule_output(output):
+    return isinstance(output, dict) and isinstance(output.get("rule"), dict)
+
+
+def canonicalize_rule_output(output):
+    rule = output.get("rule", {})
+    trigger = rule.get("trigger", {})
+    action = rule.get("action", {})
+    canonical_action = {
+        "deviceId": action.get("deviceId"),
+        "action": action.get("action"),
+        "parameters": {k: action["parameters"][k] for k in sorted(action.get("parameters", {}))}
+        if isinstance(action.get("parameters"), dict) else {},
+    }
+    return {
+        "rule": {
+            "trigger": {
+                "sensor": trigger.get("sensor"),
+                "operator": trigger.get("operator"),
+                "value": trigger.get("value"),
+            },
+            "action": canonical_action,
+        }
+    }
+
+
 def canonicalize_output(output):
-    if "rule" in output:
-        return output
+    if is_rule_output(output):
+        return canonicalize_rule_output(output)
     return {
         "needsClarification": bool(output.get("needsClarification")),
         "message": output.get("message", ""),
@@ -266,10 +314,18 @@ def detect_language(text):
 
 
 def result_device_set(output):
+    if is_rule_output(output):
+        action = output.get("rule", {}).get("action", {})
+        return [action["deviceId"]] if action.get("deviceId") else []
     return sorted({item["deviceId"] for item in output.get("result", [])})
 
 
 def result_device_action_set(output):
+    if is_rule_output(output):
+        action = output.get("rule", {}).get("action", {})
+        if action.get("deviceId") and action.get("action"):
+            return [(action["deviceId"], action["action"])]
+        return []
     return sorted((item["deviceId"], item["action"]) for item in output.get("result", []))
 
 
@@ -287,6 +343,30 @@ def parameters_match(predicted_parameters, reference_parameters):
 
 
 def action_parameter_correct(prediction, reference):
+    if is_rule_output(prediction) or is_rule_output(reference):
+        if not (is_rule_output(prediction) and is_rule_output(reference)):
+            return False
+
+        prediction_rule = prediction["rule"]
+        reference_rule = reference["rule"]
+        prediction_trigger = prediction_rule.get("trigger", {})
+        reference_trigger = reference_rule.get("trigger", {})
+        if prediction_trigger != reference_trigger:
+            return False
+
+        prediction_action = prediction_rule.get("action", {})
+        reference_action = reference_rule.get("action", {})
+        if (
+            prediction_action.get("deviceId") != reference_action.get("deviceId")
+            or prediction_action.get("action") != reference_action.get("action")
+        ):
+            return False
+
+        return parameters_match(
+            prediction_action.get("parameters", {}),
+            reference_action.get("parameters", {}),
+        )
+
     prediction_items = {
         (item["deviceId"], item["action"]): item["parameters"]
         for item in prediction.get("result", [])
@@ -303,3 +383,96 @@ def action_parameter_correct(prediction, reference):
         parameters_match(prediction_items[key], reference_items[key])
         for key in reference_items
     )
+
+
+def output_mode_correct(prediction, reference):
+    return is_rule_output(prediction) == is_rule_output(reference)
+
+
+def rule_intent_understanding_correct(prediction, reference):
+    if not (is_rule_output(prediction) and is_rule_output(reference)):
+        return False
+
+    prediction_rule = prediction["rule"]
+    reference_rule = reference["rule"]
+    prediction_trigger = prediction_rule.get("trigger", {})
+    reference_trigger = reference_rule.get("trigger", {})
+    prediction_action = prediction_rule.get("action", {})
+    reference_action = reference_rule.get("action", {})
+
+    return (
+        prediction_trigger.get("sensor") == reference_trigger.get("sensor")
+        and prediction_action.get("deviceId") == reference_action.get("deviceId")
+        and prediction_action.get("action") == reference_action.get("action")
+    )
+
+
+def output_format_valid(output):
+    if is_rule_output(output):
+        rule = output.get("rule", {})
+        trigger = rule.get("trigger", {})
+        action = rule.get("action", {})
+        device_id = action.get("deviceId")
+
+        if set(output.keys()) != {"rule"}:
+            return False
+        if set(rule.keys()) != {"trigger", "action"}:
+            return False
+        if set(trigger.keys()) != {"sensor", "operator", "value"}:
+            return False
+        if trigger.get("sensor") not in SUPPORTED_SENSORS:
+            return False
+        if trigger.get("operator") not in VALID_RULE_OPERATORS:
+            return False
+        if not isinstance(trigger.get("value"), (int, float)):
+            return False
+        if device_id not in DEVICE_PARAMETER_KEYS:
+            return False
+        if action.get("action") not in {"turn_on", "turn_off"}:
+            return False
+        if not isinstance(action.get("parameters"), dict):
+            return False
+        if "status" in action.get("parameters", {}):
+            return False
+        return sorted(action["parameters"].keys()) == sorted(DEVICE_PARAMETER_KEYS[device_id])
+
+    result = output.get("result", [])
+    if set(output.keys()) != {"needsClarification", "message", "result"}:
+        return False
+    if not isinstance(output.get("needsClarification"), bool):
+        return False
+    if not isinstance(output.get("message"), str) or not output["message"].strip():
+        return False
+    if not isinstance(result, list):
+        return False
+    if output["needsClarification"] and result:
+        return False
+
+    for item in result:
+        if set(item.keys()) != {"deviceId", "action", "parameters"}:
+            return False
+        device_id = item.get("deviceId")
+        if device_id not in DEVICE_PARAMETER_KEYS:
+            return False
+        if item.get("action") not in {"turn_on", "turn_off"}:
+            return False
+        if not isinstance(item.get("parameters"), dict):
+            return False
+        if "status" in item["parameters"]:
+            return False
+        if sorted(item["parameters"].keys()) != sorted(DEVICE_PARAMETER_KEYS[device_id]):
+            return False
+
+    return True
+
+
+def language_consistency_correct(prediction, instruction_language):
+    if instruction_language == "unknown":
+        return False
+
+    if is_rule_output(prediction):
+        rule = prediction.get("rule", {})
+        return set(prediction.keys()) == {"rule"} and set(rule.keys()) == {"trigger", "action"}
+
+    message_language = detect_language(prediction.get("message", ""))
+    return message_language == instruction_language

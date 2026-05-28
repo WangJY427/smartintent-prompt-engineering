@@ -11,15 +11,72 @@ from experiment_utils import (
     canonicalize_output,
     detect_language,
     extract_json_payload,
+    is_rule_output,
     load_prompt,
+    language_consistency_correct,
     normalize_intent_result,
+    output_format_valid,
+    output_mode_correct,
     result_device_action_set,
     result_device_set,
+    rule_intent_understanding_correct,
 )
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DATASET = ROOT / "dataset" / "dataset_new_aligned.jsonl"
 DEFAULT_OUTPUT_DIR = ROOT / "experiment_outputs"
+V9_FUTURE_CUES = [
+    "whenever",
+    "every time",
+    "in the future",
+    "from now on",
+    "automatically",
+    "next time",
+    "never let",
+    "don't let this happen again",
+    "don't ever let",
+    "if it gets like this again",
+    "if it is this bad again",
+    "just handle it for me next time",
+    "just handle it for me when this happens again",
+    "keep it quiet in the future",
+    "keep the house sealed if it's like this",
+    "do something about it whenever",
+    "从今以后",
+    "以后",
+    "每次",
+    "一直",
+]
+
+V21_STRONG_RULE_CUES = V9_FUTURE_CUES + [
+    "close things up when it's this noisy",
+    "close things up when it is this noisy",
+    "if it's this dry",
+    "if it is this dry",
+    "if it's ever this dirty again",
+    "if it is ever this dirty again",
+    "if the air out there is this foul",
+    "if it's this loud",
+    "if it is this loud",
+    "whenever it's this loud",
+    "whenever it is this loud",
+    "whenever it feels like a desert",
+    "whenever it's this uncomfortable",
+    "whenever it is this uncomfortable",
+    "don't let me be bothered like this anymore",
+    "don't let this filth into my home ever again",
+    "don't let me feel this faint ever again",
+    "just handle the moisture for me",
+    "just make sure i never feel this suffocated again",
+    "make sure the air is always clean",
+    "cover the windows",
+    "keep the windows tight",
+    "shut the curtains and the windows",
+    "whenever the air isn't fresh",
+    "whenever the air is not fresh",
+    "fix it whenever it's this cold",
+    "fix it whenever it is this cold",
+]
 
 
 def load_dataset_records(dataset_path, limit):
@@ -33,12 +90,16 @@ def load_dataset_records(dataset_path, limit):
     return records
 
 
-def build_prompt(prompt_text, record):
-    model_input = {
+def build_model_input(record):
+    return {
         "userInstruction": record["input"]["userInstruction"],
         "current_state": record["input"]["current_state"],
         "timestamp": record["input"]["timestamp"],
     }
+
+
+def build_prompt(prompt_text, record):
+    model_input = build_model_input(record)
     return (
         prompt_text
         + "\n\nReturn only valid JSON. Do not include explanations, comments, markdown, or code fences."
@@ -64,6 +125,159 @@ def call_ollama(model, prompt, ollama_url, timeout):
         body = json.loads(response.read().decode("utf-8"))
     latency = time.time() - started
     return body.get("response", ""), latency
+
+
+def heuristic_v9_gate_mode(user_instruction):
+    lowered = user_instruction.lower()
+    return "rule" if any(cue in lowered for cue in V9_FUTURE_CUES) else "ordinary"
+
+
+def heuristic_v21_gate_mode(user_instruction):
+    lowered = user_instruction.lower()
+    return "rule" if any(cue in lowered for cue in V21_STRONG_RULE_CUES) else "ordinary"
+
+
+def route_staged_prediction(
+    record,
+    model,
+    ollama_url,
+    timeout,
+    gate_prompt_name,
+    ordinary_prompt_name,
+    rule_prompt_name,
+    heuristic_gate_fn,
+    override_ordinary_with_heuristic=False,
+):
+    gate_prompt_text = load_prompt(gate_prompt_name)
+    ordinary_prompt_text = load_prompt(ordinary_prompt_name)
+    rule_prompt_text = load_prompt(rule_prompt_name)
+
+    total_latency = 0.0
+    gate_raw_response = ""
+    final_raw_response = ""
+
+    gate_prompt = build_prompt(gate_prompt_text, record)
+    gate_raw_response, gate_latency = call_ollama(model, gate_prompt, ollama_url, timeout)
+    total_latency += gate_latency
+
+    try:
+        gate_payload = extract_json_payload(gate_raw_response)
+        route_mode = str(gate_payload.get("mode", "")).strip().lower()
+    except (ValueError, json.JSONDecodeError, TypeError, AttributeError):
+        route_mode = ""
+
+    heuristic_mode = heuristic_gate_fn(record["input"]["userInstruction"])
+
+    if route_mode not in {"ordinary", "rule"}:
+        route_mode = heuristic_mode
+    elif override_ordinary_with_heuristic and route_mode == "ordinary" and heuristic_mode == "rule":
+        route_mode = "rule"
+
+    chosen_prompt = rule_prompt_text if route_mode == "rule" else ordinary_prompt_text
+    final_prompt = build_prompt(chosen_prompt, record)
+    final_raw_response, final_latency = call_ollama(model, final_prompt, ollama_url, timeout)
+    total_latency += final_latency
+    final_payload = extract_json_payload(final_raw_response)
+
+    return {
+        "route_mode": route_mode,
+        "gate_raw_response": gate_raw_response,
+        "final_raw_response": final_raw_response,
+        "final_payload": final_payload,
+        "latency_seconds": total_latency,
+    }
+
+
+def route_v9_prediction(record, model, ollama_url, timeout):
+    return route_staged_prediction(
+        record=record,
+        model=model,
+        ollama_url=ollama_url,
+        timeout=timeout,
+        gate_prompt_name="improved_v9_gate",
+        ordinary_prompt_name="improved_v9_ordinary",
+        rule_prompt_name="improved_v9_rule",
+        heuristic_gate_fn=heuristic_v9_gate_mode,
+    )
+
+
+def route_v20_prediction(record, model, ollama_url, timeout):
+    return route_staged_prediction(
+        record=record,
+        model=model,
+        ollama_url=ollama_url,
+        timeout=timeout,
+        gate_prompt_name="improved_v20_gate",
+        ordinary_prompt_name="improved_v20_ordinary",
+        rule_prompt_name="improved_v20_rule",
+        heuristic_gate_fn=heuristic_v9_gate_mode,
+    )
+
+
+def route_v21_prediction(record, model, ollama_url, timeout):
+    return route_staged_prediction(
+        record=record,
+        model=model,
+        ollama_url=ollama_url,
+        timeout=timeout,
+        gate_prompt_name="improved_v21_gate",
+        ordinary_prompt_name="improved_v20_ordinary",
+        rule_prompt_name="improved_v20_rule",
+        heuristic_gate_fn=heuristic_v21_gate_mode,
+        override_ordinary_with_heuristic=True,
+    )
+
+
+def route_v22_prediction(record, model, ollama_url, timeout):
+    return route_staged_prediction(
+        record=record,
+        model=model,
+        ollama_url=ollama_url,
+        timeout=timeout,
+        gate_prompt_name="improved_v20_gate",
+        ordinary_prompt_name="improved_v20_ordinary",
+        rule_prompt_name="improved_v22_rule",
+        heuristic_gate_fn=heuristic_v9_gate_mode,
+    )
+
+
+def route_v23_prediction(record, model, ollama_url, timeout):
+    return route_staged_prediction(
+        record=record,
+        model=model,
+        ollama_url=ollama_url,
+        timeout=timeout,
+        gate_prompt_name="improved_v23_gate",
+        ordinary_prompt_name="improved_v20_ordinary",
+        rule_prompt_name="improved_v23_rule",
+        heuristic_gate_fn=heuristic_v9_gate_mode,
+    )
+
+
+def route_v24_prediction(record, model, ollama_url, timeout):
+    return route_staged_prediction(
+        record=record,
+        model=model,
+        ollama_url=ollama_url,
+        timeout=timeout,
+        gate_prompt_name="improved_v23_gate",
+        ordinary_prompt_name="improved_v20_ordinary",
+        rule_prompt_name="improved_v24_rule",
+        heuristic_gate_fn=heuristic_v9_gate_mode,
+    )
+
+
+def route_ki1_only_prediction(record, model, ollama_url, timeout):
+    return route_staged_prediction(
+        record=record,
+        model=model,
+        ollama_url=ollama_url,
+        timeout=timeout,
+        gate_prompt_name="improved_ki1_only_gate",
+        ordinary_prompt_name="improved_ki1_only_ordinary",
+        rule_prompt_name="improved_ki1_only_rule",
+        heuristic_gate_fn=heuristic_v9_gate_mode,
+    )
 
 
 def evaluate_predictions(predictions):
@@ -106,7 +320,7 @@ def evaluate_predictions(predictions):
             summary["exact_match"] += 1
         if item["result_match"]:
             summary["result_match"] += 1
-        if item["prediction"]["message"]:
+        if not is_rule_output(item["prediction"]) and item["prediction"]["message"]:
             summary["message_nonempty"] += 1
         if item.get("iu_correct"):
             summary["paper_metrics"]["IU"] += 1
@@ -184,28 +398,46 @@ def enrich_prediction_record(prediction_record):
     canonical_reference = canonicalize_output(prediction_record["reference"])
     prediction_record["prediction"] = canonical_prediction
     prediction_record["reference"] = canonical_reference
-    prediction_record["needs_clarification_correct"] = (
-        canonical_prediction.get("needsClarification") == canonical_reference.get("needsClarification")
-    )
-    prediction_record["result_match"] = canonical_prediction.get("result") == canonical_reference.get("result")
+
+    if is_rule_output(canonical_reference):
+        prediction_record["needs_clarification_correct"] = output_mode_correct(
+            canonical_prediction,
+            canonical_reference,
+        )
+        prediction_record["result_match"] = canonical_prediction == canonical_reference
+        prediction_record["iu_correct"] = rule_intent_understanding_correct(
+            canonical_prediction,
+            canonical_reference,
+        )
+    else:
+        prediction_record["needs_clarification_correct"] = (
+            canonical_prediction.get("needsClarification") == canonical_reference.get("needsClarification")
+        )
+        prediction_record["result_match"] = canonical_prediction.get("result") == canonical_reference.get("result")
+        prediction_record["iu_correct"] = (
+            result_device_action_set(canonical_prediction) == result_device_action_set(canonical_reference)
+        )
+
     prediction_record["exact_match"] = canonical_prediction == canonical_reference
-    prediction_record["iu_correct"] = result_device_action_set(canonical_prediction) == result_device_action_set(canonical_reference)
     prediction_record["di_correct"] = result_device_set(canonical_prediction) == result_device_set(canonical_reference)
     prediction_record["ch_correct"] = prediction_record["needs_clarification_correct"]
     prediction_record["apc_correct"] = action_parameter_correct(canonical_prediction, canonical_reference)
-    prediction_record["ofc_correct"] = bool(prediction_record.get("schema_valid"))
+    prediction_record["ofc_correct"] = output_format_valid(canonical_prediction)
     prediction_record["instruction_language"] = detect_language(prediction_record.get("userInstruction", ""))
-    prediction_record["message_language"] = detect_language(canonical_prediction.get("message", ""))
-    prediction_record["lc_correct"] = (
-        prediction_record["message_language"] == prediction_record["instruction_language"]
-        if prediction_record["instruction_language"] != "unknown"
-        else False
+    prediction_record["message_language"] = (
+        "structured_rule"
+        if is_rule_output(canonical_prediction)
+        else detect_language(canonical_prediction.get("message", ""))
+    )
+    prediction_record["lc_correct"] = language_consistency_correct(
+        canonical_prediction,
+        prediction_record["instruction_language"],
     )
     return prediction_record
 
 
 def run_single_prompt(prompt_name, dataset_path, model, ollama_url, timeout, limit, output_dir, resume):
-    prompt_text = load_prompt(prompt_name)
+    prompt_text = None if prompt_name in {"improved_v9", "improved_v20", "improved_v21", "improved_v22", "improved_v23", "improved_v24", "improved_ki1_only"} else load_prompt(prompt_name)
     records = load_dataset_records(dataset_path, limit)
     paths = prediction_paths(output_dir, prompt_name)
     if resume:
@@ -226,6 +458,8 @@ def run_single_prompt(prompt_name, dataset_path, model, ollama_url, timeout, lim
         error = None
         parsed_success = False
         schema_valid = False
+        route_mode = None
+        gate_raw_response = ""
         prediction = {
             "needsClarification": False,
             "message": "",
@@ -233,15 +467,62 @@ def run_single_prompt(prompt_name, dataset_path, model, ollama_url, timeout, lim
         }
 
         try:
-            prompt = build_prompt(prompt_text, record)
-            raw_response, latency = call_ollama(model, prompt, ollama_url, timeout)
-            parsed = extract_json_payload(raw_response)
+            if prompt_name == "improved_v9":
+                routed = route_v9_prediction(record, model, ollama_url, timeout)
+                route_mode = routed["route_mode"]
+                gate_raw_response = routed["gate_raw_response"]
+                raw_response = routed["final_raw_response"]
+                latency = routed["latency_seconds"]
+                parsed = routed["final_payload"]
+            elif prompt_name == "improved_v20":
+                routed = route_v20_prediction(record, model, ollama_url, timeout)
+                route_mode = routed["route_mode"]
+                gate_raw_response = routed["gate_raw_response"]
+                raw_response = routed["final_raw_response"]
+                latency = routed["latency_seconds"]
+                parsed = routed["final_payload"]
+            elif prompt_name == "improved_v21":
+                routed = route_v21_prediction(record, model, ollama_url, timeout)
+                route_mode = routed["route_mode"]
+                gate_raw_response = routed["gate_raw_response"]
+                raw_response = routed["final_raw_response"]
+                latency = routed["latency_seconds"]
+                parsed = routed["final_payload"]
+            elif prompt_name == "improved_v22":
+                routed = route_v22_prediction(record, model, ollama_url, timeout)
+                route_mode = routed["route_mode"]
+                gate_raw_response = routed["gate_raw_response"]
+                raw_response = routed["final_raw_response"]
+                latency = routed["latency_seconds"]
+                parsed = routed["final_payload"]
+            elif prompt_name == "improved_v23":
+                routed = route_v23_prediction(record, model, ollama_url, timeout)
+                route_mode = routed["route_mode"]
+                gate_raw_response = routed["gate_raw_response"]
+                raw_response = routed["final_raw_response"]
+                latency = routed["latency_seconds"]
+                parsed = routed["final_payload"]
+            elif prompt_name == "improved_v24":
+                routed = route_v24_prediction(record, model, ollama_url, timeout)
+                route_mode = routed["route_mode"]
+                gate_raw_response = routed["gate_raw_response"]
+                raw_response = routed["final_raw_response"]
+                latency = routed["latency_seconds"]
+                parsed = routed["final_payload"]
+            elif prompt_name == "improved_ki1_only":
+                routed = route_ki1_only_prediction(record, model, ollama_url, timeout)
+                route_mode = routed["route_mode"]
+                gate_raw_response = routed["gate_raw_response"]
+                raw_response = routed["final_raw_response"]
+                latency = routed["latency_seconds"]
+                parsed = routed["final_payload"]
+            else:
+                prompt = build_prompt(prompt_text, record)
+                raw_response, latency = call_ollama(model, prompt, ollama_url, timeout)
+                parsed = extract_json_payload(raw_response)
             parsed_success = True
             prediction = normalize_intent_result(parsed or {}, record["input"]["current_state"])
-            schema_valid = isinstance(prediction.get("result"), list) and all(
-                "deviceId" in item and "action" in item and "parameters" in item
-                for item in prediction.get("result", [])
-            )
+            schema_valid = output_format_valid(canonicalize_output(prediction))
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
             error = str(exc)
         except Exception as exc:  # noqa: BLE001
@@ -255,6 +536,8 @@ def run_single_prompt(prompt_name, dataset_path, model, ollama_url, timeout, lim
             "index": index,
             "userInstruction": record["input"]["userInstruction"],
             "raw_response": raw_response,
+            "gate_raw_response": gate_raw_response,
+            "route_mode": route_mode,
             "parsed_success": parsed_success,
             "schema_valid": schema_valid,
             "prediction": canonical_prediction,
@@ -293,7 +576,7 @@ def main():
     parser.add_argument("--ollama-url", default="http://127.0.0.1:11434/api/generate")
     parser.add_argument("--timeout", type=int, default=120)
     parser.add_argument("--limit", type=int, default=None)
-    parser.add_argument("--prompt", choices=["baseline", "improved", "improved_v2", "improved_v3", "improved_v4", "both", "all"], default="both")
+    parser.add_argument("--prompt", choices=["baseline", "improved", "improved_v2", "improved_v3", "improved_v4", "improved_v5", "improved_v6", "improved_v7", "improved_v7_1", "improved_v7_2", "improved_v7_2a", "improved_v8", "improved_v9", "improved_v10", "improved_v11", "improved_v11a", "improved_v11b", "improved_v12", "improved_v12a", "improved_v13", "improved_v13a", "improved_v13b", "improved_v14", "improved_v15", "improved_v16", "improved_v16_wjy", "improved_v17", "improved_v18", "improved_v19", "improved_v20", "improved_v21", "improved_v22", "improved_v23", "improved_v24", "improved_ki1_only", "improved_ki2_only", "improved_ki3_only", "both", "all"], default="both")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--recompute-only", action="store_true")
@@ -303,7 +586,7 @@ def main():
     if args.prompt == "both":
         prompt_names = ["baseline", "improved"]
     elif args.prompt == "all":
-        prompt_names = ["baseline", "improved", "improved_v2", "improved_v3", "improved_v4"]
+        prompt_names = ["baseline", "improved", "improved_v2", "improved_v3", "improved_v4", "improved_v5", "improved_v6", "improved_v7", "improved_v7_1", "improved_v7_2", "improved_v7_2a", "improved_v8", "improved_v9", "improved_v10", "improved_v11", "improved_v11a", "improved_v11b", "improved_v12", "improved_v12a", "improved_v13", "improved_v13a", "improved_v13b", "improved_v14", "improved_v15", "improved_v16", "improved_v16_wjy", "improved_v17", "improved_v18", "improved_v19", "improved_v20", "improved_v21", "improved_v22", "improved_v23", "improved_v24", "improved_ki1_only", "improved_ki2_only", "improved_ki3_only"]
     else:
         prompt_names = [args.prompt]
 

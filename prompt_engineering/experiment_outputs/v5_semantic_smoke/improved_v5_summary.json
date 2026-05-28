@@ -1,0 +1,44 @@
+{
+  "samples": 8,
+  "json_parse_success": 8,
+  "schema_valid": 8,
+  "needs_clarification_correct": 5,
+  "exact_match": 4,
+  "result_match": 4,
+  "message_nonempty": 3,
+  "latency_seconds_mean": 70.943,
+  "latency_seconds_median": 75.282,
+  "errors": 0,
+  "paper_metrics": {
+    "IU": {
+      "count": 5,
+      "rate": 0.625
+    },
+    "DI": {
+      "count": 8,
+      "rate": 1.0
+    },
+    "CH": {
+      "count": 5,
+      "rate": 0.625
+    },
+    "APC": {
+      "count": 4,
+      "rate": 0.5
+    },
+    "OFC": {
+      "count": 8,
+      "rate": 1.0
+    },
+    "LC": {
+      "count": 8,
+      "rate": 1.0
+    }
+  },
+  "json_parse_success_rate": 1.0,
+  "schema_valid_rate": 1.0,
+  "needs_clarification_correct_rate": 0.625,
+  "exact_match_rate": 0.5,
+  "result_match_rate": 0.5,
+  "message_nonempty_rate": 0.375
+}

@@ -1,0 +1,1 @@
+This prompt label is routed internally. Use improved_ki1_only through run_prompt_experiment.py so the gate and ordinary/rule branches are selected automatically.

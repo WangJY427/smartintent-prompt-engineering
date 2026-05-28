@@ -1,0 +1,53 @@
+{
+  "dataset": "dataset/dataset_new_aligned.jsonl",
+  "model": "gemma2:2b",
+  "ollama_url": "http://127.0.0.1:11434/api/generate",
+  "timeout_seconds": 120,
+  "limit": null,
+  "results": {
+    "improved_v10": {
+      "samples": 101,
+      "json_parse_success": 100,
+      "schema_valid": 100,
+      "needs_clarification_correct": 29,
+      "exact_match": 0,
+      "result_match": 22,
+      "message_nonempty": 60,
+      "latency_seconds_mean": 25.464,
+      "latency_seconds_median": 9.57,
+      "errors": 1,
+      "paper_metrics": {
+        "IU": {
+          "count": 35,
+          "rate": 0.3465
+        },
+        "DI": {
+          "count": 35,
+          "rate": 0.3465
+        },
+        "CH": {
+          "count": 29,
+          "rate": 0.2871
+        },
+        "APC": {
+          "count": 23,
+          "rate": 0.2277
+        },
+        "OFC": {
+          "count": 100,
+          "rate": 0.9901
+        },
+        "LC": {
+          "count": 100,
+          "rate": 0.9901
+        }
+      },
+      "json_parse_success_rate": 0.9901,
+      "schema_valid_rate": 0.9901,
+      "needs_clarification_correct_rate": 0.2871,
+      "exact_match_rate": 0.0,
+      "result_match_rate": 0.2178,
+      "message_nonempty_rate": 0.5941
+    }
+  }
+}

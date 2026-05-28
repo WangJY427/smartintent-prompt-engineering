@@ -1,0 +1,22 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: rule-engine
+  namespace: default
+spec:
+  template:
+    spec:
+      containers:
+        # - image: wangjiayue123/rule-engine:v3
+        - image: crpi-cn1s409pxj9e0zxn.cn-hangzhou.personal.cr.aliyuncs.com/smartintent/rule-engine:v3-time-rules
+          ports:
+            - containerPort: 3000
+          env:
+            - name: MONGODB_URI
+              value: "mongodb://rule-mongo.default.svc.cluster.local:27017/ruleengine"
+          readinessProbe:
+            httpGet:
+              path: /rules     # 或者你实际有的 API 路径
+              port: 3000
+            initialDelaySeconds: 3
+            periodSeconds: 5

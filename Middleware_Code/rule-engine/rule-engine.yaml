@@ -8,10 +8,12 @@ spec:
     spec:
       containers:
         # - image: wangjiayue123/rule-engine:v3
-        - image: crpi-cn1s409pxj9e0zxn.cn-hangzhou.personal.cr.aliyuncs.com/smartintent/rule-engine:v1
+        - image: crpi-cn1s409pxj9e0zxn.cn-hangzhou.personal.cr.aliyuncs.com/smartintent/rule-engine:v4-time-rules-tz
           ports:
             - containerPort: 3000
           env:
+            - name: TZ
+              value: "Asia/Shanghai"
             - name: MONGODB_URI
               value: "mongodb://rule-mongo.default.svc.cluster.local:27017/ruleengine"
           readinessProbe:

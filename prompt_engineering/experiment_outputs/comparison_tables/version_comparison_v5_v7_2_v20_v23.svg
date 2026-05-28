@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="980" viewBox="0 0 1680 980">
+<rect x="0" y="0" width="1680" height="980" rx="0" fill="#f5f7fc" stroke="none" stroke-width="1"/>
+<text x="48" y="42" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#2e3a4d">Prompt Version Comparison: v5 / v7.2 / v20 / v23</text>
+<text x="48" y="84" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#6d7b99">Primary score: task_score = mean(IU, DI, CH, APC) | Higher is better | v20 only has shared 3-slice probe evidence</text>
+<rect x="48" y="120" width="1560" height="44" rx="14" fill="#cddaf7" stroke="none" stroke-width="1"/>
+<text x="64" y="149" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#2f63df">Full 8-Run Evidence</text>
+<text x="52" y="190" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#6d7b99">Use this section for final decision-making across all four models and both datasets.</text>
+<rect x="48" y="188" width="1560" height="54" rx="14" fill="#dfe8fb" stroke="none" stroke-width="1"/>
+<text x="60" y="222" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">Version</text>
+<text x="170" y="222" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">Coverage</text>
+<text x="392.0" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">Ord Avg</text>
+<text x="572.0" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">Rule Avg</text>
+<text x="752.0" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">Overall Avg</text>
+<text x="932.0" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">Worst Ord</text>
+<text x="1112.0" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">Worst Rule</text>
+<rect x="48" y="252" width="1560" height="54" rx="12" fill="#f8fbff" stroke="#c9d4ea" stroke-width="1"/>
+<text x="60" y="286" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">v5</text>
+<text x="170" y="286" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">complete</text>
+<text x="392.0" y="286" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.4845</text>
+<text x="572.0" y="286" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.5382</text>
+<text x="752.0" y="286" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.5114</text>
+<rect x="846" y="259" width="166" height="40" rx="10" fill="#d7f5df" stroke="none" stroke-width="1"/>
+<text x="932.0" y="286" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.4010</text>
+<text x="1112.0" y="286" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.0556</text>
+<rect x="48" y="314" width="1560" height="54" rx="12" fill="#f3f7ff" stroke="#c9d4ea" stroke-width="1"/>
+<text x="60" y="348" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">v7.2</text>
+<text x="170" y="348" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">complete</text>
+<text x="392.0" y="348" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.4938</text>
+<text x="572.0" y="348" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.6933</text>
+<text x="752.0" y="348" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.5935</text>
+<text x="932.0" y="348" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.3539</text>
+<text x="1112.0" y="348" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.5972</text>
+<rect x="48" y="376" width="1560" height="54" rx="12" fill="#f8fbff" stroke="#c9d4ea" stroke-width="1"/>
+<text x="60" y="410" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">v20</text>
+<text x="170" y="410" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">3/8</text>
+<rect x="306" y="383" width="166" height="40" rx="10" fill="#eef2f8" stroke="none" stroke-width="1"/>
+<text x="392.0" y="410" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#6d7b99">N/A</text>
+<rect x="486" y="383" width="166" height="40" rx="10" fill="#eef2f8" stroke="none" stroke-width="1"/>
+<text x="572.0" y="410" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#6d7b99">N/A</text>
+<rect x="666" y="383" width="166" height="40" rx="10" fill="#eef2f8" stroke="none" stroke-width="1"/>
+<text x="752.0" y="410" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#6d7b99">N/A</text>
+<rect x="846" y="383" width="166" height="40" rx="10" fill="#eef2f8" stroke="none" stroke-width="1"/>
+<text x="932.0" y="410" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#6d7b99">N/A</text>
+<rect x="1026" y="383" width="166" height="40" rx="10" fill="#eef2f8" stroke="none" stroke-width="1"/>
+<text x="1112.0" y="410" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#6d7b99">N/A</text>
+<rect x="48" y="438" width="1560" height="54" rx="12" fill="#f3f7ff" stroke="#c9d4ea" stroke-width="1"/>
+<text x="60" y="472" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#2f63df">v23</text>
+<text x="170" y="472" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">complete</text>
+<rect x="306" y="445" width="166" height="40" rx="10" fill="#d7f5df" stroke="none" stroke-width="1"/>
+<text x="392.0" y="472" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.5520</text>
+<rect x="486" y="445" width="166" height="40" rx="10" fill="#d7f5df" stroke="none" stroke-width="1"/>
+<text x="572.0" y="472" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.7755</text>
+<rect x="666" y="445" width="166" height="40" rx="10" fill="#d7f5df" stroke="none" stroke-width="1"/>
+<text x="752.0" y="472" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.6637</text>
+<text x="932.0" y="472" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.3985</text>
+<rect x="1026" y="445" width="166" height="40" rx="10" fill="#d7f5df" stroke="none" stroke-width="1"/>
+<text x="1112.0" y="472" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.6759</text>
+<rect x="48" y="526" width="1560" height="44" rx="14" fill="#cddaf7" stroke="none" stroke-width="1"/>
+<text x="64" y="555" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#2f63df">Shared 3-Slice Probe Evidence</text>
+<text x="52" y="596" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#6d7b99">Common subset: qwen2.5:3b ordinary, gemma2:2b ordinary, gemma2:2b rule. This is the only apples-to-apples view that includes v20.</text>
+<rect x="48" y="594" width="1560" height="54" rx="14" fill="#dfe8fb" stroke="none" stroke-width="1"/>
+<text x="60" y="628" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">Version</text>
+<text x="170" y="628" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">Coverage</text>
+<text x="397.0" y="628" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">qwen ord</text>
+<text x="587.0" y="628" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">g2 ord</text>
+<text x="777.0" y="628" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">g2 rule</text>
+<text x="967.0" y="628" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">Subset Avg</text>
+<text x="1157.0" y="628" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#2e3a4d">Worst Run</text>
+<rect x="48" y="658" width="1560" height="54" rx="12" fill="#f8fbff" stroke="#c9d4ea" stroke-width="1"/>
+<text x="60" y="692" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">v5</text>
+<text x="170" y="692" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">3-slice</text>
+<text x="397.0" y="692" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.4678</text>
+<text x="587.0" y="692" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.4010</text>
+<text x="777.0" y="692" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.0556</text>
+<text x="967.0" y="692" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.3081</text>
+<text x="1157.0" y="692" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.0556</text>
+<rect x="48" y="720" width="1560" height="54" rx="12" fill="#f3f7ff" stroke="#c9d4ea" stroke-width="1"/>
+<text x="60" y="754" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">v7.2</text>
+<text x="170" y="754" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">3-slice</text>
+<text x="397.0" y="754" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.5322</text>
+<text x="587.0" y="754" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.3539</text>
+<text x="777.0" y="754" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.5972</text>
+<text x="967.0" y="754" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.4944</text>
+<text x="1157.0" y="754" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.3539</text>
+<rect x="48" y="782" width="1560" height="54" rx="12" fill="#f8fbff" stroke="#c9d4ea" stroke-width="1"/>
+<text x="60" y="816" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">v20</text>
+<text x="170" y="816" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">3-slice</text>
+<rect x="306" y="789" width="176" height="40" rx="10" fill="#d7f5df" stroke="none" stroke-width="1"/>
+<text x="397.0" y="816" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.5347</text>
+<rect x="496" y="789" width="176" height="40" rx="10" fill="#d7f5df" stroke="none" stroke-width="1"/>
+<text x="587.0" y="816" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.4802</text>
+<text x="777.0" y="816" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.2963</text>
+<text x="967.0" y="816" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.4370</text>
+<text x="1157.0" y="816" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.2963</text>
+<rect x="48" y="844" width="1560" height="54" rx="12" fill="#f3f7ff" stroke="#c9d4ea" stroke-width="1"/>
+<text x="60" y="878" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#2f63df">v23</text>
+<text x="170" y="878" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">3-slice</text>
+<text x="397.0" y="878" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.5272</text>
+<text x="587.0" y="878" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.3985</text>
+<rect x="686" y="851" width="176" height="40" rx="10" fill="#d7f5df" stroke="none" stroke-width="1"/>
+<text x="777.0" y="878" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.7408</text>
+<rect x="876" y="851" width="176" height="40" rx="10" fill="#d7f5df" stroke="none" stroke-width="1"/>
+<text x="967.0" y="878" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.5555</text>
+<rect x="1066" y="851" width="176" height="40" rx="10" fill="#d7f5df" stroke="none" stroke-width="1"/>
+<text x="1157.0" y="878" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="500" fill="#2e3a4d">0.3985</text>
+<rect x="48" y="930" width="20" height="20" rx="5" fill="#d7f5df" stroke="none" stroke-width="1"/>
+<text x="80" y="946" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#6d7b99">Green cell: best value within that column</text>
+<rect x="48" y="960" width="20" height="20" rx="5" fill="#eef2f8" stroke="none" stroke-width="1"/>
+<text x="80" y="976" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#6d7b99">Gray cell: no complete evidence available for that version on that section</text>
+<text x="48" y="1014" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#6d7b99">Read: v23 is the strongest current routed candidate; v7.2 remains the strongest fully validated unified single-prompt baseline.</text>
+</svg>

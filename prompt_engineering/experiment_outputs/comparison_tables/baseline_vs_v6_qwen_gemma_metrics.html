@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baseline vs V6 Metrics Comparison</title>
+  <style>
+    :root {
+      --bg: #f5f7fc;
+      --card: #f8fbff;
+      --header: #dfe8fb;
+      --section: #cddaf7;
+      --text: #2e3a4d;
+      --subtext: #6d7b99;
+      --blue: #2f63df;
+      --border: #c9d4ea;
+      --win: #d7f5df;
+      --tie: #e8eef8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 56px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    h1 { margin: 0 0 8px; font-size: 44px; line-height: 1.15; font-weight: 700; }
+    .subtitle { margin: 0 0 28px; color: var(--subtext); font-size: 22px; line-height: 1.45; }
+    .section-title {
+      margin: 28px 0 12px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: var(--section);
+      color: var(--blue);
+      font-size: 22px;
+      font-weight: 600;
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0 10px; margin-bottom: 28px; }
+    thead th {
+      text-align: left;
+      padding: 16px 12px;
+      background: var(--header);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    thead th:first-child { border-radius: 16px 0 0 16px; }
+    thead th:last-child { border-radius: 0 16px 16px 0; }
+    tbody tr { background: var(--card); box-shadow: inset 0 0 0 1px var(--border); }
+    tbody td { padding: 14px 12px; font-size: 16px; }
+    tbody td:first-child { border-radius: 16px 0 0 16px; }
+    tbody td:last-child { border-radius: 0 16px 16px 0; }
+    .prompt-v6 { color: var(--blue); font-weight: 600; }
+    .metric.win { background: var(--win); border-radius: 12px; }
+    .metric.tie { background: var(--tie); border-radius: 12px; }
+    .legend { color: var(--subtext); font-size: 18px; line-height: 1.7; }
+    .swatch {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      margin-right: 10px;
+      border-radius: 6px;
+      vertical-align: -3px;
+    }
+    .win-swatch { background: var(--win); }
+    .tie-swatch { background: var(--tie); }
+  </style>
+</head>
+<body>
+  <h1>Baseline vs V6: Qwen / Gemma Experimental Metrics Comparison</h1>
+  <p class="subtitle">Datasets: Ordinary Instructions and Rule Instructions | Metrics: IU, DI, CH, APC, OFC, LC | Higher is better</p>
+
+  <div class="section-title">Ordinary Dataset</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Prompt</th>
+        <th>IU</th>
+        <th>DI</th>
+        <th>CH</th>
+        <th>APC</th>
+        <th>OFC</th>
+        <th>LC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>qwen2.5:3b</td><td>baseline</td><td class="metric win">0.4356</td><td class="metric win">0.4356</td><td>0.6040</td><td class="metric win">0.2871</td><td>0.9901</td><td>0.9901</td></tr>
+      <tr><td>qwen2.5:3b</td><td class="prompt-v6">v6</td><td>0.3861</td><td>0.3960</td><td class="metric win">0.6931</td><td>0.2277</td><td class="metric win">1.0000</td><td class="metric win">1.0000</td></tr>
+
+      <tr><td>gemma2:2b</td><td>baseline</td><td>0.3663</td><td>0.3663</td><td>0.4455</td><td class="metric win">0.3366</td><td class="metric tie">1.0000</td><td class="metric tie">1.0000</td></tr>
+      <tr><td>gemma2:2b</td><td class="prompt-v6">v6</td><td class="metric win">0.4257</td><td class="metric win">0.4356</td><td class="metric win">0.6040</td><td>0.3069</td><td class="metric tie">1.0000</td><td class="metric tie">1.0000</td></tr>
+
+      <tr><td>gemma3:4b</td><td>baseline</td><td>0.4455</td><td>0.4455</td><td>0.3564</td><td class="metric win">0.4455</td><td class="metric win">1.0000</td><td class="metric tie">1.0000</td></tr>
+      <tr><td>gemma3:4b</td><td class="prompt-v6">v6</td><td class="metric win">0.5149</td><td class="metric win">0.5248</td><td class="metric win">0.4752</td><td>0.3267</td><td>0.9604</td><td class="metric tie">1.0000</td></tr>
+
+      <tr><td>gemma2:9b</td><td>baseline</td><td>0.5050</td><td>0.5149</td><td class="metric win">0.6139</td><td class="metric win">0.4455</td><td class="metric tie">1.0000</td><td class="metric tie">1.0000</td></tr>
+      <tr><td>gemma2:9b</td><td class="prompt-v6">v6</td><td class="metric win">0.5347</td><td class="metric win">0.5347</td><td>0.5941</td><td>0.4257</td><td class="metric tie">0.9901</td><td class="metric win">1.0000</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">Rule Dataset</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Prompt</th>
+        <th>IU</th>
+        <th>DI</th>
+        <th>CH</th>
+        <th>APC</th>
+        <th>OFC</th>
+        <th>LC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>qwen2.5:3b</td><td>baseline</td><td>0.0000</td><td>0.5185</td><td>0.0000</td><td>0.0000</td><td class="metric win">1.0000</td><td class="metric tie">1.0000</td></tr>
+      <tr><td>qwen2.5:3b</td><td class="prompt-v6">v6</td><td class="metric win">0.5556</td><td class="metric win">0.7407</td><td class="metric win">0.8519</td><td class="metric win">0.2593</td><td>0.9444</td><td class="metric tie">1.0000</td></tr>
+
+      <tr><td>gemma2:2b</td><td>baseline</td><td>0.0000</td><td>0.1667</td><td>0.0000</td><td>0.0000</td><td class="metric tie">1.0000</td><td class="metric tie">1.0000</td></tr>
+      <tr><td>gemma2:2b</td><td class="prompt-v6">v6</td><td class="metric win">0.5000</td><td class="metric win">0.6481</td><td class="metric win">0.8148</td><td class="metric win">0.0741</td><td class="metric tie">1.0000</td><td class="metric tie">1.0000</td></tr>
+
+      <tr><td>gemma3:4b</td><td>baseline</td><td>0.0556</td><td>0.2778</td><td>0.0926</td><td>0.0000</td><td class="metric tie">1.0000</td><td class="metric tie">1.0000</td></tr>
+      <tr><td>gemma3:4b</td><td class="prompt-v6">v6</td><td class="metric win">0.7593</td><td class="metric win">0.8704</td><td class="metric win">1.0000</td><td class="metric win">0.3333</td><td class="metric tie">1.0000</td><td class="metric tie">1.0000</td></tr>
+
+      <tr><td>gemma2:9b</td><td>baseline</td><td>0.2778</td><td>0.7222</td><td>0.4444</td><td>0.0000</td><td class="metric tie">1.0000</td><td class="metric tie">1.0000</td></tr>
+      <tr><td>gemma2:9b</td><td class="prompt-v6">v6</td><td class="metric win">0.7778</td><td class="metric win">0.9074</td><td class="metric win">1.0000</td><td class="metric win">0.4444</td><td class="metric tie">1.0000</td><td class="metric tie">1.0000</td></tr>
+    </tbody>
+  </table>
+
+  <div class="legend">
+    <div><span class="swatch win-swatch"></span>Green cell: better within the same model (baseline vs v6)</div>
+    <div><span class="swatch tie-swatch"></span>Gray cell: tie within the same model</div>
+    <div>Source: local Ollama evaluation summaries already generated in this project workspace.</div>
+  </div>
+</body>
+</html>
