@@ -1,0 +1,11 @@
+{
+  "status": "COMPLETED",
+  "updated_utc": "2026-07-23T03:25:09.908859+00:00",
+  "manifest_sha256": "4280af350da4cf87ff00882d892e972b41f1f28bb18ec3fe30a58a10bc4676ee",
+  "completed_requests": 101,
+  "reconciliation": {
+    "jsonl_rows": 101,
+    "mismatch_count": 0,
+    "mismatches": []
+  }
+}

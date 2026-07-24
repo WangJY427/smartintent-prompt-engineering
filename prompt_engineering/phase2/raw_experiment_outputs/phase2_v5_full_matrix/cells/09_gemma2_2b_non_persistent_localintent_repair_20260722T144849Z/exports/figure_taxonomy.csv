@@ -1,0 +1,15 @@
+count,final_primary_error,method
+44,wrong_outcome,localintent_repair
+18,,localintent_repair
+3,,localintent_repair
+8,missing_clarification,localintent_repair
+5,wrong_action,localintent_repair
+1,wrong_outcome,localintent_repair
+3,wrong_action,localintent_repair
+3,wrong_outcome,localintent_repair
+2,wrong_parameter,localintent_repair
+8,unnecessary_clarification,localintent_repair
+3,wrong_parameter,localintent_repair
+1,,localintent_repair
+1,wrong_outcome,localintent_repair
+1,format_error,localintent_repair

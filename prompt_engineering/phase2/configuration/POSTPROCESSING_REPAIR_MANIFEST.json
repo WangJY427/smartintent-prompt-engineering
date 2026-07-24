@@ -1,0 +1,14 @@
+{
+  "kind": "v5_full_matrix_postprocessing_repair",
+  "source_jsonl": "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/final_matrix_aggregation/exports/per_request.jsonl",
+  "source_jsonl_sha256": "f92cee713d4ee6c934463b922ff267173fe4ee43ab3c63e0a3e2b2404cf1dec9",
+  "source_request_jsonl_modified": false,
+  "normalization": {
+    "final_primary_error": {
+      "source_null_preserved": true,
+      "aggregation_label": "NO_ERROR"
+    }
+  },
+  "created_utc": "2026-07-23T01:02:15.318880+00:00",
+  "model_calls": 0
+}

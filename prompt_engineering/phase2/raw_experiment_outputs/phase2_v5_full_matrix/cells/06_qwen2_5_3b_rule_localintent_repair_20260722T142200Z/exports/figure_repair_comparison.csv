@@ -1,0 +1,5 @@
+APC_numerator,APC_rate,CH_numerator,CH_rate,DI_numerator,DI_rate,IU_numerator,IU_rate,LC_numerator,LC_rate,OFC_numerator,OFC_rate,dataset,denominator,method,model,parse_numerator,phase,request_count,schema_numerator,subset
+15,0.2777777777777778,51,0.9444444444444444,41,0.7592592592592593,38,0.7037037037037037,54,1.0,48,0.8888888888888888,rule,54,localintent_repair,qwen2.5:3b,54,initial,54,43,all_requests
+17,0.3148148148148148,51,0.9444444444444444,46,0.8518518518518519,43,0.7962962962962963,54,1.0,54,1.0,rule,54,localintent_repair,qwen2.5:3b,54,final,54,52,all_requests
+1,0.09090909090909091,8,0.7272727272727273,4,0.36363636363636365,2,0.18181818181818182,11,1.0,5,0.45454545454545453,rule,11,localintent_repair,qwen2.5:3b,11,initial,11,0,repair_attempted
+3,0.2727272727272727,8,0.7272727272727273,9,0.8181818181818182,7,0.6363636363636364,11,1.0,11,1.0,rule,11,localintent_repair,qwen2.5:3b,11,final,11,9,repair_attempted

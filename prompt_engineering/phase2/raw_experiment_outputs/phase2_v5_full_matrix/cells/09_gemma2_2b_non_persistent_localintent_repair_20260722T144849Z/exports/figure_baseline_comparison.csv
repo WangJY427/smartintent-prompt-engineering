@@ -1,0 +1,2 @@
+APC_numerator,APC_rate,CH_numerator,CH_rate,DI_numerator,DI_rate,IU_numerator,IU_rate,LC_numerator,LC_rate,OFC_numerator,OFC_rate,dataset,denominator,method,model,parse_numerator,phase,request_count,schema_numerator,subset
+31,0.3069306930693069,40,0.39603960396039606,42,0.4158415841584158,42,0.4158415841584158,101,1.0,100,0.9900990099009901,non_persistent,101,localintent_repair,gemma2:2b,101,final,101,90,all_requests

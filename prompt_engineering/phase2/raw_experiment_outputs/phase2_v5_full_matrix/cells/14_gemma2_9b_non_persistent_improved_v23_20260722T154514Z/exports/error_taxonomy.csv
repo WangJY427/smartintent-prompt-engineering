@@ -1,0 +1,7 @@
+candidate_primary_error,count,final_primary_error,initial_primary_error,manifest_sha256,method,taxonomy_version
+,47,,,631db02bd0e4a0e645ccc0824bcbadde59cef1b6cc4a3d2e2a326426721ab574,improved_v23,todo-primary-error-v1
+,10,wrong_action,,631db02bd0e4a0e645ccc0824bcbadde59cef1b6cc4a3d2e2a326426721ab574,improved_v23,todo-primary-error-v1
+,21,wrong_outcome,,631db02bd0e4a0e645ccc0824bcbadde59cef1b6cc4a3d2e2a326426721ab574,improved_v23,todo-primary-error-v1
+,18,wrong_parameter,,631db02bd0e4a0e645ccc0824bcbadde59cef1b6cc4a3d2e2a326426721ab574,improved_v23,todo-primary-error-v1
+,1,missing_clarification,,631db02bd0e4a0e645ccc0824bcbadde59cef1b6cc4a3d2e2a326426721ab574,improved_v23,todo-primary-error-v1
+,4,unnecessary_clarification,,631db02bd0e4a0e645ccc0824bcbadde59cef1b6cc4a3d2e2a326426721ab574,improved_v23,todo-primary-error-v1

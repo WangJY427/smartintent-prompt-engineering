@@ -1,0 +1,27 @@
+{
+  "delivery_version": "paper_delivery_v1",
+  "analysis_mode": "read_only_post_processing",
+  "source_package": "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/paper_analysis/v5_plus_monolithic_20260723T052000Z",
+  "source_rows": {
+    "v5_full_matrix": 1860,
+    "monolithic_compatibility": 620,
+    "combined": 2480
+  },
+  "source_sha256": {
+    "paper_ready_method_comparison.csv": "1880bf9d3e2d72d3916dca7da978d202c9aba0813aec8d8eca9ee1dc7b94f9cc",
+    "paper_ready_timing.csv": "38068978c0b8f24b1a50593fde4e12f2b6ffd05f2c131345eeca1e5c5b69e0fb",
+    "paper_ready_error_taxonomy.csv": "f8f5ed303ff9b8ba3f321bd79b464c534e4755ca17f7f136e92a7adf285a5e96",
+    "paper_ready_repair_analysis.csv": "2cbeb1a10281cafed9c6b63613be639ab72a9b9e043f43137b3af90c7310c191",
+    "figure_baseline_comparison.csv": "539a707c15ab423a8d38208803650c02245adc324d678b43926587669385394f",
+    "figure_timing_summary.csv": "2cd9ad367d96f23bc2c179127128008a35cb0192c106da6d5f584ce4e2e7cbaa",
+    "figure_taxonomy.csv": "e5aff708d633521dd203f2fd4b804fa859c39c6f58df95573ac2554e4735b1de",
+    "figure_repair_comparison.csv": "2cbeb1a10281cafed9c6b63613be639ab72a9b9e043f43137b3af90c7310c191",
+    "figure_repair_transitions.csv": "b7186cf2297f00dc66c10318867bb6f005826efabaccb7dbb70433118ea8ebe8"
+  },
+  "plotting_script_sha256": "6d7fa91f731ba8f9cab5e8f0f8aa32112ac514b5712313a3bb16acdfdc06f783",
+  "reconciliation": {
+    "merge_reconciliation_mismatches": 0,
+    "delivery_table_projection_mismatches": 0,
+    "note": "All delivery tables are direct CSV projections of the named source CSVs; figures are generated exclusively from the named figure-data CSVs."
+  }
+}

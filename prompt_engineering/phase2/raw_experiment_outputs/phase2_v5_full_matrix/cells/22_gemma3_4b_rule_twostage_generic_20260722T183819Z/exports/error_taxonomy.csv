@@ -1,0 +1,6 @@
+candidate_primary_error,count,final_primary_error,initial_primary_error,manifest_sha256,method,taxonomy_version
+,34,wrong_parameter,,4dd589d5e2b976762b3e41adea37a38eeb61ea670af3a63daa38bd64b31e3f20,twostage_generic,todo-primary-error-v1
+,7,,,4dd589d5e2b976762b3e41adea37a38eeb61ea670af3a63daa38bd64b31e3f20,twostage_generic,todo-primary-error-v1
+,4,format_error,,4dd589d5e2b976762b3e41adea37a38eeb61ea670af3a63daa38bd64b31e3f20,twostage_generic,todo-primary-error-v1
+,7,wrong_outcome,,4dd589d5e2b976762b3e41adea37a38eeb61ea670af3a63daa38bd64b31e3f20,twostage_generic,todo-primary-error-v1
+,2,wrong_action,,4dd589d5e2b976762b3e41adea37a38eeb61ea670af3a63daa38bd64b31e3f20,twostage_generic,todo-primary-error-v1

@@ -1,0 +1,5 @@
+platform=macOS-26.5.2-arm64-arm-64bit-Mach-O
+python=3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]
+cpu_count=10
+memory_bytes=17179869184
+ollama_version=ollama version is 0.32.1

@@ -1,0 +1,3 @@
+dataset,max,mean,median,method,min,model,n,p95,stage
+non_persistent,9.128809583,6.1707713345544555,5.9023815,monolithic_compat_v5,4.948743375,gemma2:2b,101,7.9374355,end_to_end
+non_persistent,9.127882957458496,6.1699997340098465,5.9017181396484375,monolithic_compat_v5,4.948050260543823,gemma2:2b,101,7.936532974243164,initial

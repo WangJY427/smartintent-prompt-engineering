@@ -1,0 +1,8 @@
+count,final_primary_error,method
+4,wrong_action,twostage_generic
+26,wrong_parameter,twostage_generic
+37,wrong_outcome,twostage_generic
+7,unnecessary_clarification,twostage_generic
+23,,twostage_generic
+3,missing_clarification,twostage_generic
+1,wrong_device_sensor,twostage_generic

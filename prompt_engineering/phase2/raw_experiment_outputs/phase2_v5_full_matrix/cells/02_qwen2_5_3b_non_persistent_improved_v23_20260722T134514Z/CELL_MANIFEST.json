@@ -1,0 +1,42 @@
+{
+  "matrix_run_id": "phase2_v5_full_matrix_20260722T133749Z",
+  "cell": {
+    "ordinal": 2,
+    "model": "qwen2.5:3b",
+    "dataset": "non_persistent",
+    "method": "improved_v23",
+    "request_count": 101
+  },
+  "dataset": {
+    "label": "non_persistent",
+    "path": "prompt_engineering/dataset/dataset_new_aligned.jsonl",
+    "sha256": "d9407450513aa586ad7d5d093140ca48d17954c10738aaae2bfd4447d3e0dd45",
+    "sample_count": 101
+  },
+  "schedule_sha256": "0e5574e021a8f388827da8b02b6bdd7d67d7c9f31a95af191ca2f2cb2d4ef7f9",
+  "protocol_sha256": "d56cb59bbe9f99e445b72b1db6dfec8fb794fbacd46bea825e17fe55f45b9856",
+  "wrapper_source_manifest": {
+    "wrapper_id": "formal_wrapper_v5",
+    "schema_version": "formal-wrapper-v5.0",
+    "protocol": "phase2_v5_candidate",
+    "v3_archive_expected_sha256": "a195f0d543de0c2eeccf83f355e70c3e03120ee78d64879ad9259281b9737f98",
+    "source_sha256": {
+      "v3_archive": "a195f0d543de0c2eeccf83f355e70c3e03120ee78d64879ad9259281b9737f98",
+      "v4_repair_prompt": "dfcc536021ba9296332de234fee633e0526aaddd459607f265cf3e5bff24eae0",
+      "wrapper": "1450b6a35aac25f3647dd0bd6773372d30a3275b167456b8bc1990084e26ca3d"
+    },
+    "taxonomy_version": "todo-primary-error-v1"
+  },
+  "ollama_url": "http://127.0.0.1:11434/api/generate",
+  "created_utc": "2026-07-22T13:45:14.814529+00:00",
+  "request_order": "frozen_source_jsonl_index_ascending",
+  "generation_settings": {
+    "num_ctx": 4096,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "seed": null,
+    "keep_alive": -1,
+    "timeout_seconds": 120
+  }
+}

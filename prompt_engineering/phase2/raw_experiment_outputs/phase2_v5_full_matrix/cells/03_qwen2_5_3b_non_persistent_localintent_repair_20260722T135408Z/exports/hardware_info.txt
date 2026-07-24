@@ -1,0 +1,5 @@
+platform=macOS-26.5.2-arm64-arm-64bit-Mach-O
+python=3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]
+cpu_count=10
+memory_bytes=17179869184
+ollama_version=ollama version is 0.32.1

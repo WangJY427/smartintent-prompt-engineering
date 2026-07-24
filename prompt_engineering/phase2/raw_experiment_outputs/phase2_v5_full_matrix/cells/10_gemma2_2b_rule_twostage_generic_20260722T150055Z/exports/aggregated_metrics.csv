@@ -1,0 +1,2 @@
+APC_numerator,APC_rate,CH_numerator,CH_rate,DI_numerator,DI_rate,IU_numerator,IU_rate,LC_numerator,LC_rate,OFC_numerator,OFC_rate,dataset,denominator,method,model,parse_numerator,phase,request_count,schema_numerator,subset
+0,0.0,1,0.018518518518518517,20,0.37037037037037035,1,0.018518518518518517,54,1.0,54,1.0,rule,54,twostage_generic,gemma2:2b,54,final,54,24,all_requests

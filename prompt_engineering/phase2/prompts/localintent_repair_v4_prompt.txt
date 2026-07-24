@@ -1,0 +1,32 @@
+The following smart-building automation output failed deterministic backend validation.
+
+User request:
+{REQUEST}
+
+Shared backend context:
+{CONTEXT}
+
+Initial LocalIntent output:
+{INVALID_OUTPUT}
+
+Backend-normalized initial candidate:
+{NORMALIZED_CANDIDATE}
+
+Structured checker diagnostics:
+{CHECKER_DIAGNOSTICS}
+
+Diagnostic-specific guidance:
+{DIAGNOSTIC_GUIDANCE}
+
+Return one corrected JSON object using the smallest changes necessary.
+- Resolve every diagnostic at its exact JSON path.
+- Treat the normalized initial candidate as the semantic anchor.
+- Preserve the intended outcome, device, sensor, action, and every already-valid field unless a diagnostic specifically requires changing it.
+- For a missing backend-required parameter not explicitly targeted by the request, copy the value from the normalized initial candidate or current device state.
+- Do not add unrelated devices or actions.
+- Use only devices, sensors, actions, parameters, and rule fields available in the shared backend context.
+- Ensure every executable action contains all required device-specific parameters with valid types and ranges.
+- Ensure Rule triggers and actions are internally consistent.
+- Return exactly one JSON object and no explanation, markdown, or code fence.
+
+Corrected output:

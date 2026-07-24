@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "row_count": 101,
+  "reconciliation": {
+    "jsonl_rows": 101,
+    "mismatch_count": 0,
+    "mismatches": []
+  },
+  "completed_utc": "2026-07-22T13:54:08.819380+00:00"
+}

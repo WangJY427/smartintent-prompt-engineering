@@ -1,0 +1,32 @@
+{
+  "matrix_schedule_sha256": "0e5574e021a8f388827da8b02b6bdd7d67d7c9f31a95af191ca2f2cb2d4ef7f9",
+  "protocol_sha256": "d56cb59bbe9f99e445b72b1db6dfec8fb794fbacd46bea825e17fe55f45b9856",
+  "cell_directories": [
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/01_qwen2_5_3b_non_persistent_twostage_generic_20260722T133749Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/02_qwen2_5_3b_non_persistent_improved_v23_20260722T134514Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/03_qwen2_5_3b_non_persistent_localintent_repair_20260722T135408Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/04_qwen2_5_3b_rule_twostage_generic_20260722T141047Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/05_qwen2_5_3b_rule_improved_v23_20260722T141625Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/06_qwen2_5_3b_rule_localintent_repair_20260722T142200Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/07_gemma2_2b_non_persistent_twostage_generic_20260722T142901Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/08_gemma2_2b_non_persistent_improved_v23_20260722T143836Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/09_gemma2_2b_non_persistent_localintent_repair_20260722T144849Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/10_gemma2_2b_rule_twostage_generic_20260722T150055Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/11_gemma2_2b_rule_improved_v23_20260722T150610Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/12_gemma2_2b_rule_localintent_repair_20260722T151136Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/13_gemma2_9b_non_persistent_twostage_generic_20260722T151654Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/14_gemma2_9b_non_persistent_improved_v23_20260722T154514Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/15_gemma2_9b_non_persistent_localintent_repair_20260722T161741Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/16_gemma2_9b_rule_twostage_generic_20260722T165654Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/17_gemma2_9b_rule_improved_v23_20260722T171440Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/18_gemma2_9b_rule_localintent_repair_20260722T173336Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/19_gemma3_4b_non_persistent_twostage_generic_20260722T175300Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/20_gemma3_4b_non_persistent_improved_v23_20260722T180904Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/21_gemma3_4b_non_persistent_localintent_repair_20260722T182331Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/22_gemma3_4b_rule_twostage_generic_20260722T183819Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/23_gemma3_4b_rule_improved_v23_20260722T184811Z",
+    "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/cells/24_gemma3_4b_rule_localintent_repair_20260722T185717Z"
+  ],
+  "row_count": 1860,
+  "created_utc": "2026-07-22T19:06:26.337206+00:00"
+}

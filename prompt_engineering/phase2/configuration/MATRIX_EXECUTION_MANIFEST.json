@@ -1,0 +1,238 @@
+{
+  "schedule": {
+    "manifest_kind": "pre_run_execution_schedule",
+    "manifest_version": "v5-full-matrix-schedule-v1",
+    "status": "planned_not_started",
+    "protocol": {
+      "id": "phase2_v5_candidate",
+      "sha256": "d56cb59bbe9f99e445b72b1db6dfec8fb794fbacd46bea825e17fe55f45b9856",
+      "wrapper_sha256": "1450b6a35aac25f3647dd0bd6773372d30a3275b167456b8bc1990084e26ca3d",
+      "behavior_change_permitted": false
+    },
+    "hardware_declared_by_user": {
+      "machine": "MacBook Air",
+      "chip": "Apple M4",
+      "memory": "16GB RAM"
+    },
+    "execution_policy": {
+      "parallelism": 1,
+      "model_execution": "sequential model blocks",
+      "dataset_execution": "sequential",
+      "method_execution": "sequential",
+      "request_order": "frozen source JSONL order (zero-based index ascending; no shuffle)",
+      "generation_settings": {
+        "num_ctx": 4096,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "seed": null,
+        "keep_alive": -1,
+        "timeout_seconds": 120
+      },
+      "cold_warm_policy": "No unscored warm-up requests. Record the first request in each model block as cold_or_unknown; later requests are warm_or_unknown. Do not merge cold and warm distributions without the per-request flags.",
+      "cell_output_policy": "Each cell receives a newly created runtime timestamp directory. Reusing an existing cell directory is a hard failure.",
+      "cell_gate": "Run export reconciliation immediately after each cell; a non-zero mismatch blocks subsequent cells pending diagnosis.",
+      "matrix_gate": "Aggregate only after all 24 cells have PASS reconciliation and source-SHA checks."
+    },
+    "datasets": [
+      {
+        "label": "non_persistent",
+        "path": "prompt_engineering/dataset/dataset_new_aligned.jsonl",
+        "sha256": "d9407450513aa586ad7d5d093140ca48d17954c10738aaae2bfd4447d3e0dd45",
+        "sample_count": 101
+      },
+      {
+        "label": "rule",
+        "path": "prompt_engineering/dataset/dataset_rule_en.jsonl",
+        "sha256": "d064b44da9e0100cd9910199fe858b51634ddb7a224bbf84c2c1ccbd6a5063d5",
+        "sample_count": 54
+      }
+    ],
+    "models": [
+      "qwen2.5:3b",
+      "gemma2:2b",
+      "gemma2:9b",
+      "gemma3:4b"
+    ],
+    "methods": [
+      "twostage_generic",
+      "improved_v23",
+      "localintent_repair"
+    ],
+    "planned_cell_count": 24,
+    "planned_method_rows": 1860,
+    "cells": [
+      {
+        "ordinal": 1,
+        "model": "qwen2.5:3b",
+        "dataset": "non_persistent",
+        "method": "twostage_generic",
+        "request_count": 101
+      },
+      {
+        "ordinal": 2,
+        "model": "qwen2.5:3b",
+        "dataset": "non_persistent",
+        "method": "improved_v23",
+        "request_count": 101
+      },
+      {
+        "ordinal": 3,
+        "model": "qwen2.5:3b",
+        "dataset": "non_persistent",
+        "method": "localintent_repair",
+        "request_count": 101
+      },
+      {
+        "ordinal": 4,
+        "model": "qwen2.5:3b",
+        "dataset": "rule",
+        "method": "twostage_generic",
+        "request_count": 54
+      },
+      {
+        "ordinal": 5,
+        "model": "qwen2.5:3b",
+        "dataset": "rule",
+        "method": "improved_v23",
+        "request_count": 54
+      },
+      {
+        "ordinal": 6,
+        "model": "qwen2.5:3b",
+        "dataset": "rule",
+        "method": "localintent_repair",
+        "request_count": 54
+      },
+      {
+        "ordinal": 7,
+        "model": "gemma2:2b",
+        "dataset": "non_persistent",
+        "method": "twostage_generic",
+        "request_count": 101
+      },
+      {
+        "ordinal": 8,
+        "model": "gemma2:2b",
+        "dataset": "non_persistent",
+        "method": "improved_v23",
+        "request_count": 101
+      },
+      {
+        "ordinal": 9,
+        "model": "gemma2:2b",
+        "dataset": "non_persistent",
+        "method": "localintent_repair",
+        "request_count": 101
+      },
+      {
+        "ordinal": 10,
+        "model": "gemma2:2b",
+        "dataset": "rule",
+        "method": "twostage_generic",
+        "request_count": 54
+      },
+      {
+        "ordinal": 11,
+        "model": "gemma2:2b",
+        "dataset": "rule",
+        "method": "improved_v23",
+        "request_count": 54
+      },
+      {
+        "ordinal": 12,
+        "model": "gemma2:2b",
+        "dataset": "rule",
+        "method": "localintent_repair",
+        "request_count": 54
+      },
+      {
+        "ordinal": 13,
+        "model": "gemma2:9b",
+        "dataset": "non_persistent",
+        "method": "twostage_generic",
+        "request_count": 101
+      },
+      {
+        "ordinal": 14,
+        "model": "gemma2:9b",
+        "dataset": "non_persistent",
+        "method": "improved_v23",
+        "request_count": 101
+      },
+      {
+        "ordinal": 15,
+        "model": "gemma2:9b",
+        "dataset": "non_persistent",
+        "method": "localintent_repair",
+        "request_count": 101
+      },
+      {
+        "ordinal": 16,
+        "model": "gemma2:9b",
+        "dataset": "rule",
+        "method": "twostage_generic",
+        "request_count": 54
+      },
+      {
+        "ordinal": 17,
+        "model": "gemma2:9b",
+        "dataset": "rule",
+        "method": "improved_v23",
+        "request_count": 54
+      },
+      {
+        "ordinal": 18,
+        "model": "gemma2:9b",
+        "dataset": "rule",
+        "method": "localintent_repair",
+        "request_count": 54
+      },
+      {
+        "ordinal": 19,
+        "model": "gemma3:4b",
+        "dataset": "non_persistent",
+        "method": "twostage_generic",
+        "request_count": 101
+      },
+      {
+        "ordinal": 20,
+        "model": "gemma3:4b",
+        "dataset": "non_persistent",
+        "method": "improved_v23",
+        "request_count": 101
+      },
+      {
+        "ordinal": 21,
+        "model": "gemma3:4b",
+        "dataset": "non_persistent",
+        "method": "localintent_repair",
+        "request_count": 101
+      },
+      {
+        "ordinal": 22,
+        "model": "gemma3:4b",
+        "dataset": "rule",
+        "method": "twostage_generic",
+        "request_count": 54
+      },
+      {
+        "ordinal": 23,
+        "model": "gemma3:4b",
+        "dataset": "rule",
+        "method": "improved_v23",
+        "request_count": 54
+      },
+      {
+        "ordinal": 24,
+        "model": "gemma3:4b",
+        "dataset": "rule",
+        "method": "localintent_repair",
+        "request_count": 54
+      }
+    ],
+    "runtime_output_pattern": "prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_<matrix_timestamp>/cells/<ordinal>_<model>_<dataset>_<method>_<cell_timestamp>/"
+  },
+  "matrix_run_id": "phase2_v5_full_matrix_20260722T133749Z",
+  "started_utc": "2026-07-22T13:37:49.973080+00:00"
+}

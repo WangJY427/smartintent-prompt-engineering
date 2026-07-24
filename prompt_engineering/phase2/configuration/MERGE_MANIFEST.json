@@ -1,0 +1,43 @@
+{
+  "kind": "v5_plus_monolithic_read_only_merge",
+  "created_utc": "2026-07-23T09:44:53.922136+00:00",
+  "model_calls": 0,
+  "v5_source_jsonl": "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/results/formal/phase2_v5_full_matrix_20260722T133749Z/final_matrix_aggregation/exports/per_request.jsonl",
+  "v5_source_sha256": "f92cee713d4ee6c934463b922ff267173fe4ee43ab3c63e0a3e2b2404cf1dec9",
+  "monolithic_sources": [
+    {
+      "path": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/01_qwen2.5_3b_non_persistent_20260723T031722Z/per_request.jsonl",
+      "sha256": "11999d79c665dd14295d54920b00a291a27f61bdcc2c14ed56d24b2c9aa8aaac"
+    },
+    {
+      "path": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/02_qwen2.5_3b_rule_20260723T031722Z/per_request.jsonl",
+      "sha256": "1c1ab73ed4073fe0c40cecc63d749f79e51468d1121a25ff37ff3eac4acf4843"
+    },
+    {
+      "path": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/03_gemma2_2b_non_persistent_20260723T031722Z/per_request.jsonl",
+      "sha256": "c7b42d61c85dd3445515f0bbf264cdc4b66b13b713a195e9272de5fcc9bcf5bc"
+    },
+    {
+      "path": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/04_gemma2_2b_rule_20260723T031722Z/per_request.jsonl",
+      "sha256": "fb9d1e706142f5f6048d59fd67f86f9c7153190d908f03ac656af8f965625fd3"
+    },
+    {
+      "path": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/05_gemma2_9b_non_persistent_20260723T031722Z/per_request.jsonl",
+      "sha256": "b9cd0b2208f87dae1c8518139252bc962224aa9e3ef61414af0f21391e23efbe"
+    },
+    {
+      "path": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/06_gemma2_9b_rule_20260723T031722Z/per_request.jsonl",
+      "sha256": "fb89429fba36fa058b121398fa393ca6340dd6ce337dd94bf07ed8f7b6423fe1"
+    },
+    {
+      "path": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/07_gemma3_4b_non_persistent_20260723T031722Z/per_request.jsonl",
+      "sha256": "0670bdf6bd39779227837bad43412895b1d61f94ed3f51acd21d81de8dc6deea"
+    },
+    {
+      "path": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/08_gemma3_4b_rule_20260723T031722Z/per_request.jsonl",
+      "sha256": "d22094d60cc98d23d0695895b6419935b260fd59418b93d8a95b89e94d7b06bb"
+    }
+  ],
+  "source_request_jsonl_modified": false,
+  "partial_test_mode": false
+}

@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "failed_cell": null,
+  "reason": "TypeError: '<' not supported between instances of 'NoneType' and 'str'",
+  "timestamp_utc": "2026-07-22T19:06:26.531070+00:00"
+}

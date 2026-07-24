@@ -1,0 +1,9 @@
+{
+  "source_jsonl_sha256": "f92cee713d4ee6c934463b922ff267173fe4ee43ab3c63e0a3e2b2404cf1dec9",
+  "jsonl_rows": 1860,
+  "method_rows": 24,
+  "taxonomy_rows": 120,
+  "repair_rows": 8,
+  "mismatch_count": 0,
+  "mismatches": []
+}

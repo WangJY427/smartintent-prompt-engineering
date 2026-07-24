@@ -1,0 +1,101 @@
+{
+  "kind": "monolithic_compat_v5_matrix",
+  "created_utc": "2026-07-23T03:17:22.732047+00:00",
+  "mode": "execute",
+  "adapter": "/Users/lty/Desktop/smartintent-main/prompt_engineering/phase2/experiments/monolithic_compat_v5/monolithic_compat_v5.py",
+  "adapter_sha256": "8a347d911ddcb162f7c48eea227d19234054161253cb89f37c3c7ef9f2fa7e6c",
+  "timeout": 120,
+  "ollama_url": "http://127.0.0.1:11434/api/generate",
+  "models": [
+    "qwen2.5:3b",
+    "gemma2:2b",
+    "gemma2:9b",
+    "gemma3:4b"
+  ],
+  "cells": [
+    {
+      "ordinal": 1,
+      "cell_id": "01_qwen2.5_3b_non_persistent_20260723T031722Z",
+      "model": "qwen2.5:3b",
+      "dataset_label": "non_persistent",
+      "dataset": "/Users/lty/Desktop/smartintent-main/prompt_engineering/dataset/dataset_new_aligned.jsonl",
+      "dataset_sha256": "d9407450513aa586ad7d5d093140ca48d17954c10738aaae2bfd4447d3e0dd45",
+      "expected_requests": 101,
+      "output_dir": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/01_qwen2.5_3b_non_persistent_20260723T031722Z"
+    },
+    {
+      "ordinal": 2,
+      "cell_id": "02_qwen2.5_3b_rule_20260723T031722Z",
+      "model": "qwen2.5:3b",
+      "dataset_label": "rule",
+      "dataset": "/Users/lty/Desktop/smartintent-main/prompt_engineering/dataset/dataset_rule_en.jsonl",
+      "dataset_sha256": "d064b44da9e0100cd9910199fe858b51634ddb7a224bbf84c2c1ccbd6a5063d5",
+      "expected_requests": 54,
+      "output_dir": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/02_qwen2.5_3b_rule_20260723T031722Z"
+    },
+    {
+      "ordinal": 3,
+      "cell_id": "03_gemma2_2b_non_persistent_20260723T031722Z",
+      "model": "gemma2:2b",
+      "dataset_label": "non_persistent",
+      "dataset": "/Users/lty/Desktop/smartintent-main/prompt_engineering/dataset/dataset_new_aligned.jsonl",
+      "dataset_sha256": "d9407450513aa586ad7d5d093140ca48d17954c10738aaae2bfd4447d3e0dd45",
+      "expected_requests": 101,
+      "output_dir": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/03_gemma2_2b_non_persistent_20260723T031722Z"
+    },
+    {
+      "ordinal": 4,
+      "cell_id": "04_gemma2_2b_rule_20260723T031722Z",
+      "model": "gemma2:2b",
+      "dataset_label": "rule",
+      "dataset": "/Users/lty/Desktop/smartintent-main/prompt_engineering/dataset/dataset_rule_en.jsonl",
+      "dataset_sha256": "d064b44da9e0100cd9910199fe858b51634ddb7a224bbf84c2c1ccbd6a5063d5",
+      "expected_requests": 54,
+      "output_dir": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/04_gemma2_2b_rule_20260723T031722Z"
+    },
+    {
+      "ordinal": 5,
+      "cell_id": "05_gemma2_9b_non_persistent_20260723T031722Z",
+      "model": "gemma2:9b",
+      "dataset_label": "non_persistent",
+      "dataset": "/Users/lty/Desktop/smartintent-main/prompt_engineering/dataset/dataset_new_aligned.jsonl",
+      "dataset_sha256": "d9407450513aa586ad7d5d093140ca48d17954c10738aaae2bfd4447d3e0dd45",
+      "expected_requests": 101,
+      "output_dir": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/05_gemma2_9b_non_persistent_20260723T031722Z"
+    },
+    {
+      "ordinal": 6,
+      "cell_id": "06_gemma2_9b_rule_20260723T031722Z",
+      "model": "gemma2:9b",
+      "dataset_label": "rule",
+      "dataset": "/Users/lty/Desktop/smartintent-main/prompt_engineering/dataset/dataset_rule_en.jsonl",
+      "dataset_sha256": "d064b44da9e0100cd9910199fe858b51634ddb7a224bbf84c2c1ccbd6a5063d5",
+      "expected_requests": 54,
+      "output_dir": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/06_gemma2_9b_rule_20260723T031722Z"
+    },
+    {
+      "ordinal": 7,
+      "cell_id": "07_gemma3_4b_non_persistent_20260723T031722Z",
+      "model": "gemma3:4b",
+      "dataset_label": "non_persistent",
+      "dataset": "/Users/lty/Desktop/smartintent-main/prompt_engineering/dataset/dataset_new_aligned.jsonl",
+      "dataset_sha256": "d9407450513aa586ad7d5d093140ca48d17954c10738aaae2bfd4447d3e0dd45",
+      "expected_requests": 101,
+      "output_dir": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/07_gemma3_4b_non_persistent_20260723T031722Z"
+    },
+    {
+      "ordinal": 8,
+      "cell_id": "08_gemma3_4b_rule_20260723T031722Z",
+      "model": "gemma3:4b",
+      "dataset_label": "rule",
+      "dataset": "/Users/lty/Desktop/smartintent-main/prompt_engineering/dataset/dataset_rule_en.jsonl",
+      "dataset_sha256": "d064b44da9e0100cd9910199fe858b51634ddb7a224bbf84c2c1ccbd6a5063d5",
+      "expected_requests": 54,
+      "output_dir": "phase2/results/formal/monolithic_compat_v5_matrix_20260723T033000Z/cells/08_gemma3_4b_rule_20260723T031722Z"
+    }
+  ],
+  "expected_cells": 8,
+  "expected_calls": 620,
+  "sequential": true,
+  "stop_on_failure": true
+}
